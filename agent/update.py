@@ -58,6 +58,15 @@ class PatchError(Exception):
     pass
 
 
+def host_ok(url, *domains):
+    host = (urlparse(url).hostname or "").lower()
+    return any(host == d or host.endswith("." + d) for d in domains)
+
+
+def norm(n):
+    return re.sub(r"\s+", " ", str(n)).strip().lower()
+
+
 def is_url(u):
     try:
         p = urlparse(u)
@@ -107,6 +116,11 @@ def validate_patch(patch, data):
     if len(ops) > MAX_OPS:
         raise PatchError(f"عدد العمليات {len(ops)} أكثر من الحد {MAX_OPS}")
     seen_new = set()
+    new_names = set()
+    comp_ids = {c["id"] for c in data.get("competitors", [])}
+    for o in ops:
+        if isinstance(o, dict) and o.get("op") == "add" and o.get("collection") == "competitors" and isinstance(o.get("item"), dict):
+            comp_ids.add(o["item"].get("id"))
     clean = []
     for i, op in enumerate(ops):
         w = f"op#{i + 1}"
@@ -138,7 +152,14 @@ def validate_patch(patch, data):
             if ident in existing or (col, ident) in seen_new:
                 raise PatchError(f"{w}: {ident!r} موجود مسبقًا، استخدم update")
             seen_new.add((col, ident))
-            if col == "competitors" and item["tga"] in ("listed", "operator") and "tga.gov.sa" not in urlparse(op["source_url"]).netloc and "elm.sa" not in urlparse(op["source_url"]).netloc:
+            if col in ("competitors", "clients"):
+                nm = norm(item["name"])
+                if nm in {norm(x["name"]) for x in data.get(col, [])} or (col, nm) in new_names:
+                    raise PatchError(f"{w}: الاسم {item['name']!r} موجود مسبقًا، استخدم update")
+                new_names.add((col, nm))
+            if col == "clients" and item["vendor"] != "none" and item["vendor"] not in comp_ids:
+                raise PatchError(f"{w}: vendor {item['vendor']!r} ليس منافسًا موجودًا ولا none")
+            if col == "competitors" and item["tga"] in ("listed", "operator") and not host_ok(op["source_url"], "tga.gov.sa", "elm.sa"):
                 raise PatchError(f"{w}: حالة الاعتماد listed/operator تتطلب مصدرًا رسميًا من الهيئة أو علم")
             clean.append({"op": "add", "collection": col, "id": ident, "item": item, "reason": op["reason"].strip(), "source_url": op["source_url"]})
         else:
@@ -156,7 +177,9 @@ def validate_patch(patch, data):
             changed = {f: v for f, v in fields.items() if existing[ident].get(f) != v}
             if not changed:
                 continue  # لا تغيير فعلي
-            if col == "competitors" and changed.get("tga") in ("listed", "operator") and "tga.gov.sa" not in urlparse(op["source_url"]).netloc and "elm.sa" not in urlparse(op["source_url"]).netloc:
+            if col == "clients" and "vendor" in changed and changed["vendor"] != "none" and changed["vendor"] not in comp_ids:
+                raise PatchError(f"{w}: vendor {changed['vendor']!r} ليس منافسًا موجودًا ولا none")
+            if col == "competitors" and changed.get("tga") in ("listed", "operator") and not host_ok(op["source_url"], "tga.gov.sa", "elm.sa"):
                 raise PatchError(f"{w}: حالة الاعتماد listed/operator تتطلب مصدرًا رسميًا من الهيئة أو علم")
             clean.append({"op": "update", "collection": col, "id": ident, "fields": changed, "reason": op["reason"].strip(), "source_url": op["source_url"]})
     src = patch.get("sources", [])
@@ -198,6 +221,7 @@ def run_patch(patch, dry_run=False, by="agent", stamp=None):
     clean, sources = validate_patch(patch, data)
     if not clean and not sources:
         print("لا تغييرات فعلية.")
+        SUMMARY.write_text("لا تغييرات جديدة موثّقة في هذا التشغيل.\n", encoding="utf-8")
         return None
     now = dt.datetime.now(dt.timezone.utc)
     today = now.date().isoformat()

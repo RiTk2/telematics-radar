@@ -46,6 +46,21 @@ class T(unittest.TestCase):
         a = good_add(); a["item"]["tga"] = "listed"; a["source_url"] = "https://www.tga.gov.sa/LicensedCompanies/LicensedCompany/7"
         U.validate_patch({"summary": "s", "ops": [a]}, DATA)
 
+    def test_client_vendor_and_duplicates(self):
+        c = {"op": "add", "collection": "clients", "reason": "r", "source_url": SRC, "item": {
+            "id": "c-abc", "name": "عميل جديد", "vendor": "none", "sector": "s", "note": "n", "fleet": 12}}
+        U.validate_patch({"summary": "s", "ops": [c]}, DATA)
+        bad = json.loads(json.dumps(c)); bad["item"]["vendor"] = "ghost"; self.rejects(bad)
+        dup = json.loads(json.dumps(c)); dup["item"]["name"] = "  بدجت السعودية (Budget Saudi) "; self.rejects(dup)
+        dupc = good_add(); dupc["item"]["name"] = "zard — زارد".upper(); dupc["item"]["name"] = "ZARD — زارد"; self.rejects(dupc)
+        # عميل يستخدم منافسًا يُضاف في نفس الملف
+        c2 = json.loads(json.dumps(c)); c2["item"]["vendor"] = "newco"
+        U.validate_patch({"summary": "s", "ops": [good_add(), c2]}, DATA)
+
+    def test_host_spoof(self):
+        a = good_add(); a["item"]["tga"] = "listed"; a["source_url"] = "https://evil.com/?x=tga.gov.sa"; self.rejects(a)
+        a["source_url"] = "https://nottga.gov.sa.evil.com/"; self.rejects(a)
+
     def test_noop_update_dropped(self):
         same = next(c for c in DATA["competitors"] if c["id"] == "zard")["threat"]
         clean, _ = U.validate_patch({"summary": "s", "ops": [{"op": "update", "collection": "competitors", "id": "zard", "fields": {"threat": same}, "reason": "r", "source_url": SRC}]}, DATA)

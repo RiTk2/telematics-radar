@@ -43,6 +43,12 @@ tests/           اختبار منطق الدمج بدون API
 `python agent/update.py --patch patch.json` (لا يحتاج API، ويطبّق نفس التحقق وحفظ النسخ القديمة).
 الشكل: `{"summary":"...","ops":[{"op":"add|update","collection":"competitors|clients|news|unverified","id":"...","item":{...}|"fields":{...},"reason":"...","source_url":"https://..."}],"sources":[["عنوان","https://..."]]}`
 
+## إضافة عملاء من الموقع إلى البيانات الدائمة
+1. أضف العميل من نموذج «أضف عميلًا» في الموقع (يُحفظ في متصفحك).
+2. يظهر مربع «تصدير إضافاتك»: اضغط «تحميل الملف» واحفظه `patch.json` (أو انسخ النص).
+3. شغّل `python agent/update.py --patch patch.json` ثم `git add . && git commit -m "عملاء جدد" && git push`.
+4. بعد النشر تختفي نسختك المحلية المكررة تلقائيًا لأن الاسم صار في `data.json`.
+
 ## اختبار محلي
 ```
 python tests/test_merge.py            # اختبار الدمج والرفض والنسخ القديمة

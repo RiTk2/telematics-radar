@@ -27,6 +27,7 @@
   --ok:#5fd19a; --ok-soft:#133a2a; --warn:#f0b957; --warn-soft:#3b2d10; --bad:#f08a8a; --bad-soft:#3d1c1c;
   --new:#c9a0f0; --new-soft:#3a2552; color-scheme:dark}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);font:400 16px/1.7 var(--f-body);direction:rtl;margin:0;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
@@ -163,6 +164,13 @@ footer{padding:20px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
     <p class="muted" id="a-where"></p>
   </form>
 
+  <div class="card" id="exportbox" hidden>
+    <h3>تصدير إضافاتك إلى البيانات الدائمة</h3>
+    <p class="muted">إضافاتك محفوظة في هذا المتصفح فقط. هذا الملف يحوّلها إلى تعديلات جاهزة. احفظه باسم <b dir="ltr">patch.json</b> في مجلد المشروع ثم شغّل <b dir="ltr">python agent/update.py --patch patch.json</b> وارفع التغيير إلى GitHub. بعد الدمج تختفي نسختك المحلية المكررة تلقائيًا.</p>
+    <div class="group"><button type="button" class="btn" id="x-dl">تحميل الملف</button><button type="button" class="btn sec2" id="x-copy">نسخ النص</button><span class="muted" id="x-msg" role="status"></span></div>
+    <textarea id="x-text" readonly rows="7" dir="ltr" aria-label="ملف التعديلات"></textarea>
+  </div>
+
   <h2>صفحات فيها شعارات لم أقدر أقرأها</h2>
   <p class="muted">افتح القسم، اقرأ الأسماء، وأضفها من النموذج أعلاه.</p>
   <div class="mini">
@@ -279,9 +287,14 @@ var store={mode:"local",db:null,rows:[],
     this.rows=this.rows.filter(function(r){return r.id!==id});this.save();return Promise.resolve();
   }};
 var cs={size:"all",vendor:"all",isNew:false,q:""};
+function normName(n){return String(n||"").replace(/\s+/g," ").trim().toLowerCase()}
+function localRows(){
+  var have={};CLIENTS.forEach(function(c){have[normName(c.name)]=1});
+  return store.rows.filter(function(r){return !have[normName(r.name)]});
+}
 function allClients(){
   var base=CLIENTS.map(function(c){return Object.assign({},c,{mine:false})});
-  var mine=store.rows.map(function(r){
+  var mine=localRows().map(function(r){
     var f=Number(r.fleet);
     return {id:r.id,name:r.name,vendor:r.vendor||"none",fleet:f>0?f:undefined,sector:r.sector||"غير محدد",gov:r.gov||"",note:r.note||"",isNew:!!r.isNew,mine:true};
   });
@@ -320,7 +333,27 @@ function renderClients(){
       '<td>'+v+'</td><td>'+cat+'<div class="muted">'+sizeTxt+'</div></td><td>'+esc(c.sector||"")+'</td><td>'+esc(c.gov||"—")+'</td>'+
       '<td>'+esc(c.note||"")+(c.link?' <a href="'+esc(safeUrl(c.link[0]))+'" target="_blank" rel="noopener">'+esc(c.link[1])+'</a>':'')+' '+del+'</td></tr>';
   }).join("");
-  renderStats();
+  renderStats();renderExport();
+}
+function buildPatch(){
+  var src=/^https?:/.test(location.protocol)?location.origin:"https://github.com";
+  var seen={};
+  var ops=localRows().map(function(r){
+    var id="c-"+String(r.id||"").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,24);
+    if(id==="c-")id="c-"+Number(r.addedAt||Date.now()).toString(36);
+    while(seen[id])id+="x";seen[id]=1;
+    var f=Number(r.fleet),item={id:id,name:String(r.name).trim(),vendor:r.vendor||"none",sector:r.sector||"غير محدد",note:r.note||"أُضيف يدويًا من الموقع"};
+    if(f>0)item.fleet=Math.floor(f);
+    if(r.gov)item.gov=r.gov;
+    if(r.isNew){item.isNew=true;item.newNote="أُضيف يدويًا"}
+    return {op:"add",collection:"clients",item:item,reason:"أضافه صاحب المشروع يدويًا من الموقع",source_url:src};
+  });
+  return {summary:"إضافة "+ops.length+" عميل من الموقع",ops:ops,sources:[]};
+}
+function renderExport(){
+  var n=localRows().length;
+  $("exportbox").hidden=n===0;
+  if(n)$("x-text").value=JSON.stringify(buildPatch(),null,2);
 }
 function renderStats(){
   var all=allClients();
@@ -419,6 +452,20 @@ $("addform").addEventListener("submit",function(e){
   }).catch(function(err){
     $("a-msg").textContent=(err&&err.code==="invalid_argument")?"لا تملك صلاحية الإضافة في هذه الصفحة.":"تعذر الحفظ. حاول مرة ثانية.";
   }).then(function(){$("a-btn").disabled=false});
+});
+
+$("x-copy").addEventListener("click",function(){
+  var t=$("x-text");
+  function fallback(){t.select();$("x-msg").textContent="حدّد النص ونسخته بيدك (Ctrl+C).";}
+  try{navigator.clipboard.writeText(t.value).then(function(){$("x-msg").textContent="تم النسخ."},fallback)}catch(e){fallback()}
+});
+$("x-dl").addEventListener("click",function(){
+  try{
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([$("x-text").value],{type:"application/json"}));
+    a.download="patch.json";document.body.appendChild(a);a.click();a.remove();
+    $("x-msg").textContent="إن لم ينزل الملف، انسخ النص من الأسفل واحفظه باسم patch.json.";
+  }catch(e){$("x-msg").textContent="انسخ النص من الأسفل واحفظه باسم patch.json."}
 });
 
 loadData().then(applyData).catch(function(err){
