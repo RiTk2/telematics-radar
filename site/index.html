@@ -27,6 +27,7 @@
   --ok:#5fd19a; --ok-soft:#133a2a; --warn:#f0b957; --warn-soft:#3b2d10; --bad:#f08a8a; --bad-soft:#3d1c1c;
   --new:#c9a0f0; --new-soft:#3a2552; color-scheme:dark}
 *{box-sizing:border-box}
+.sec li,.sec p,.why,.mini p,.log p{unicode-bidi:plaintext}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);font:400 16px/1.7 var(--f-body);direction:rtl;margin:0;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -75,7 +76,7 @@ input,select,textarea{font:inherit;font-size:.92rem;color:var(--fg);background:v
 .links{display:flex;gap:10px;flex-wrap:wrap;font-size:.82rem}
 .tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 table{border-collapse:collapse;width:100%;min-width:780px;font-size:.9rem}
-th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:600;color:var(--muted);font-size:.78rem;background:var(--bg)}
 tr:last-child td{border-bottom:0}
 td .nm{font-weight:600;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -106,103 +107,110 @@ footer{padding:20px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
 <div class="wrap">
 <header class="top">
   <div class="toprow">
-    <h1>رادار التليماتكس</h1>
+    <h1 data-i="title">رادار التليماتكس</h1>
     <div class="group">
-      <button type="button" class="btn" id="upd-btn" hidden>حدّث البيانات</button>
+      <button type="button" class="chip" id="theme-btn"></button>
+      <button type="button" class="chip" id="lang-btn" aria-label="Language">EN</button>
+      <button type="button" class="btn" id="upd-btn" data-i="updBtn" hidden>حدّث البيانات</button>
     </div>
   </div>
-  <p class="lead">من ينافسنا في تتبع المركبات وإدارة الأساطيل في السعودية، ومن العملاء الذين نستهدفهم ومع أي شركة يعملون الآن. <span id="updated"></span></p>
+  <p class="lead"><span data-i="lead">من ينافسنا في تتبع المركبات وإدارة الأساطيل في السعودية، ومن العملاء الذين نستهدفهم ومع أي شركة يعملون الآن.</span> <span id="updated"></span></p>
   <div class="stats" id="stats"></div>
 </header>
 
-<nav class="tabs" aria-label="الأقسام">
-  <a href="#competitors" id="tab-competitors">المنافسون</a>
-  <a href="#clients" id="tab-clients">العملاء</a>
-  <a href="#updates" id="tab-updates">التحديثات</a>
+<nav class="tabs" data-ia="sections" aria-label="الأقسام">
+  <a href="#competitors" id="tab-competitors" data-i="tabComp">المنافسون</a>
+  <a href="#clients" id="tab-clients" data-i="tabCli">العملاء</a>
+  <a href="#updates" id="tab-updates" data-i="tabUpd">التحديثات</a>
 </nav>
 
 <section class="panel" id="p-competitors" hidden>
-  <div class="note"><b>اعتماد هيئة النقل شرط أساسي.</b> لا توجد قائمة رسمية كاملة أستطيع قراءتها آليًا. ما يظهر «في قائمة الهيئة» مأخوذ من نشرة صحفية قديمة (2019)، و«قائمة ثانوية 2026» من موقع مزوّد تتبع، وغيره ادعاء من الشركة. تحقق من <a href="https://www.tga.gov.sa/LicensedCompanies/LicensedCompany/7" target="_blank" rel="noopener">قائمة الهيئة الرسمية</a> قبل أي قرار.</div>
+  <div class="note" data-ih="tgaNote"></div>
+  <div class="note" id="langnote" hidden></div>
   <div class="bar">
-    <div class="group"><span class="gl">النوع</span><span id="f-kind"></span></div>
-    <div class="group"><span class="gl">الخطورة</span><span id="f-threat"></span></div>
-    <div class="group"><span class="gl">هيئة النقل</span><span id="f-tga"></span></div>
-    <div class="group"><span class="gl">أخرى</span><button type="button" class="chip" id="f-new" aria-pressed="false">جديد فقط</button></div>
+    <div class="group"><span class="gl" data-i="fKind">النوع</span><span id="f-kind"></span></div>
+    <div class="group"><span class="gl" data-i="fThreat">الخطورة</span><span id="f-threat"></span></div>
+    <div class="group"><span class="gl" data-i="fTga">هيئة النقل</span><span id="f-tga"></span></div>
+    <div class="group"><span class="gl" data-i="fOther">أخرى</span><button type="button" class="chip" id="f-new" aria-pressed="false" data-i="newOnly">جديد فقط</button></div>
   </div>
   <div class="grid" id="comp-grid"></div>
-  <h2>أسماء ذُكرت ولم أتحقق منها</h2>
-  <p class="muted">أسماء ظهرت من مصدر واحد أو لم أستطع فتح موقعها. لا تُحسب في العدّاد حتى نتأكد.</p>
+  <h2 data-i="unvH">أسماء ذُكرت ولم أتحقق منها</h2>
+  <p class="muted" data-i="unvP">أسماء ظهرت من مصدر واحد أو لم أستطع فتح موقعها. لا تُحسب في العدّاد حتى نتأكد.</p>
   <div class="mini" id="unverified"></div>
 </section>
 
 <section class="panel" id="p-clients" hidden>
-  <div class="note">فئات الأسطول: <b>صغير</b> أقل من 50 مركبة، <b>متوسط</b> من 50 إلى 499، <b>كبير</b> 500 فأكثر. الرقم الحقيقي يظهر حين ينشره العميل، وغيره «تقديري» أو «غير محدد». الصغار أولًا لأنهم الأسهل في التحويل.</div>
+  <div class="note" data-ih="sizeNote"></div>
   <div class="bar">
-    <div class="group"><span class="gl">الأسطول</span><span id="c-size"></span></div>
-    <div class="group"><span class="gl">يعمل مع</span><select id="c-vendor" aria-label="تصفية حسب الشركة"></select>
-      <button type="button" class="chip" id="c-new" aria-pressed="false">جديد فقط</button>
-      <input type="search" id="c-q" placeholder="بحث بالاسم" aria-label="بحث بالاسم"></div>
+    <div class="group"><span class="gl" data-i="fFleet">الأسطول</span><span id="c-size"></span></div>
+    <div class="group"><span class="gl" data-i="fWith">يعمل مع</span><select id="c-vendor" data-ia="fVendorA" aria-label="تصفية حسب الشركة"></select>
+      <button type="button" class="chip" id="c-new" aria-pressed="false" data-i="newOnly">جديد فقط</button>
+      <input type="search" id="c-q" data-ip="searchPh" placeholder="بحث بالاسم" data-ia="searchPh" aria-label="بحث بالاسم"></div>
   </div>
   <div class="tablebox"><table>
-    <thead><tr><th>العميل</th><th>يعمل مع</th><th>الأسطول</th><th>القطاع</th><th>جهة حكومية</th><th>ملاحظة ودليل</th></tr></thead>
+    <thead><tr><th data-i="thClient">العميل</th><th data-i="fWith">يعمل مع</th><th data-i="thFleet">الأسطول</th><th data-i="thSector">القطاع</th><th data-i="thGov">جهة حكومية</th><th data-i="thNote">ملاحظة ودليل</th></tr></thead>
     <tbody id="c-body"></tbody>
   </table></div>
-  <div class="empty" id="c-empty" hidden>لا عملاء بهذه التصفية.</div>
+  <div class="empty" id="c-empty" data-i="noClients" hidden>لا عملاء بهذه التصفية.</div>
 
-  <h2>أضف عميلًا</h2>
+  <h2 data-i="addH">أضف عميلًا</h2>
   <form class="card" id="addform" autocomplete="off">
     <div class="formgrid">
-      <label for="a-name">اسم العميل<input id="a-name" required maxlength="120"></label>
-      <label for="a-vendor">يعمل مع<select id="a-vendor"></select></label>
-      <label for="a-fleet">عدد المركبات (اتركه فارغًا إن لم يُعرف)<input id="a-fleet" type="number" min="1" inputmode="numeric"></label>
-      <label for="a-sector">القطاع<input id="a-sector" maxlength="80"></label>
-      <label for="a-gov">جهة حكومية مرتبطة<input id="a-gov" maxlength="80"></label>
-      <label for="a-note">ملاحظة<input id="a-note" maxlength="300"></label>
+      <label for="a-name"><span data-i="lName">اسم العميل</span><input id="a-name" required maxlength="120"></label>
+      <label for="a-vendor"><span data-i="fWith">يعمل مع</span><select id="a-vendor"></select></label>
+      <label for="a-fleet"><span data-i="lFleet">عدد المركبات (اتركه فارغًا إن لم يُعرف)</span><input id="a-fleet" type="number" min="1" inputmode="numeric"></label>
+      <label for="a-sector"><span data-i="lSector">القطاع</span><input id="a-sector" maxlength="80"></label>
+      <label for="a-gov"><span data-i="lGov">جهة حكومية مرتبطة</span><input id="a-gov" maxlength="80"></label>
+      <label for="a-note"><span data-i="lNote">ملاحظة</span><input id="a-note" maxlength="300"></label>
     </div>
-    <div class="group"><label><input type="checkbox" id="a-new"> علّمه «جديد»</label>
-      <button class="btn" type="submit" id="a-btn">أضف</button><span class="muted" id="a-msg"></span></div>
+    <div class="group"><label><input type="checkbox" id="a-new"> <span data-i="markNew">علّمه «جديد»</span></label>
+      <button class="btn" type="submit" id="a-btn" data-i="add">أضف</button>
+      <button class="btn sec2" type="button" id="imp-btn" data-i="impBtn">استيراد ملف محفوظ</button>
+      <input type="file" id="imp-file" accept="application/json,.json" hidden>
+      <span class="muted" id="a-msg" role="status"></span></div>
     <p class="muted" id="a-where"></p>
   </form>
 
   <div class="card" id="exportbox" hidden>
-    <h3>تصدير إضافاتك إلى البيانات الدائمة</h3>
-    <p class="muted">إضافاتك محفوظة في هذا المتصفح فقط. هذا الملف يحوّلها إلى تعديلات جاهزة. احفظه باسم <b dir="ltr">patch.json</b> في مجلد المشروع ثم شغّل <b dir="ltr">python agent/update.py --patch patch.json</b> وارفع التغيير إلى GitHub. بعد الدمج تختفي نسختك المحلية المكررة تلقائيًا.</p>
-    <div class="group"><button type="button" class="btn" id="x-dl">تحميل الملف</button><button type="button" class="btn sec2" id="x-copy">نسخ النص</button><span class="muted" id="x-msg" role="status"></span></div>
-    <textarea id="x-text" readonly rows="7" dir="ltr" aria-label="ملف التعديلات"></textarea>
+    <h3 data-i="expH">تصدير إضافاتك إلى البيانات الدائمة</h3>
+    <p class="muted" data-ih="expP"></p>
+    <div class="group"><button type="button" class="btn" id="x-dl" data-i="dl">تحميل الملف</button><button type="button" class="btn sec2" id="x-copy" data-i="copy">نسخ النص</button><span class="muted" id="x-msg" role="status"></span></div>
+    <textarea id="x-text" readonly rows="7" dir="ltr" data-ia="expArea" aria-label="ملف التعديلات"></textarea>
   </div>
 
-  <h2>صفحات فيها شعارات لم أقدر أقرأها</h2>
-  <p class="muted">افتح القسم، اقرأ الأسماء، وأضفها من النموذج أعلاه.</p>
+  <h2 data-i="logoH">صفحات فيها شعارات لم أقدر أقرأها</h2>
+  <p class="muted" data-i="logoP">افتح القسم، اقرأ الأسماء، وأضفها من النموذج أعلاه.</p>
   <div class="mini">
-    <div class="card"><h3>Fleetoo</h3><p class="muted">قسم «عملاؤنا» في الصفحة الرئيسية</p><a href="https://fleetoo.sa/" target="_blank" rel="noopener">fleetoo.sa</a></div>
-    <div class="card"><h3>Tracking</h3><p class="muted">قسم «Trusted by Fleets» (شعارات بلا نص بديل)</p><a href="https://www.tracking.me" target="_blank" rel="noopener">tracking.me</a></div>
-    <div class="card"><h3>Tawasol Riyadh</h3><p class="muted">لم أتمكن من فتح الموقع</p><a href="http://www.tawasolmap.com/" target="_blank" rel="noopener">tawasolmap.com</a></div>
-    <div class="card"><h3>TrackingMaps</h3><p class="muted">لم أتمكن من فتح الموقع</p><a href="https://trackingmaps.sa/" target="_blank" rel="noopener">trackingmaps.sa</a></div>
+    <div class="card"><h3>Fleetoo</h3><p class="muted" data-i="logoFleetoo">قسم «عملاؤنا» في الصفحة الرئيسية</p><a href="https://fleetoo.sa/" target="_blank" rel="noopener">fleetoo.sa</a></div>
+    <div class="card"><h3>Tracking</h3><p class="muted" data-i="logoTracking">قسم «Trusted by Fleets» (شعارات بلا نص بديل)</p><a href="https://www.tracking.me" target="_blank" rel="noopener">tracking.me</a></div>
+    <div class="card"><h3>Tawasol Riyadh</h3><p class="muted" data-i="logoNoOpen">لم أتمكن من فتح الموقع</p><a href="http://www.tawasolmap.com/" target="_blank" rel="noopener">tawasolmap.com</a></div>
+    <div class="card"><h3>TrackingMaps</h3><p class="muted" data-i="logoNoOpen">لم أتمكن من فتح الموقع</p><a href="https://trackingmaps.sa/" target="_blank" rel="noopener">trackingmaps.sa</a></div>
   </div>
 </section>
 
 <section class="panel" id="p-updates" hidden>
-  <h2>أخبار وقرارات</h2>
+  <h2 data-i="newsH">أخبار وقرارات</h2>
   <div class="log" id="news"></div>
-  <h2>سجل التحديثات</h2>
-  <p class="muted">كل تحديث يحفظ نسخة كاملة من البيانات القديمة قبل التعديل. لا يُحذف شيء.</p>
+  <h2 data-i="logH">سجل التحديثات</h2>
+  <p class="muted" data-i="logP">كل تحديث يحفظ نسخة كاملة من البيانات القديمة قبل التعديل. لا يُحذف شيء.</p>
   <div class="log" id="changelog"></div>
-  <h2>المصادر</h2>
+  <div class="group"><button type="button" class="btn sec2" id="all-dl" data-i="allDl">تحميل نسخة كاملة من البيانات (JSON)</button><span class="muted" id="all-msg" role="status"></span></div>
+  <h2 data-i="srcH">المصادر</h2>
   <ol class="src" id="src"></ol>
 </section>
 
 <footer>
-  <span>الأرقام المعلنة من الشركات مأخوذة كما نشرتها دون تدقيق مستقل. التحديث الآلي يعتمد على بحث الويب، ويُراجَع قبل الاعتماد.</span>
+  <span data-i="foot">الأرقام المعلنة من الشركات مأخوذة كما نشرتها دون تدقيق مستقل. التحديث الآلي يعتمد على بحث الويب، ويُراجَع قبل الاعتماد.</span>
 </footer>
 </div>
 
 <div class="panelbox" id="modal" hidden>
   <div class="modal" role="dialog" aria-labelledby="m-title">
-    <h2 id="m-title">تحديث البيانات</h2>
-    <p class="muted">يشغّل الـ agent ويبحث في الويب ثم يقترح تعديلات. يستغرق عدة دقائق ويستهلك رصيد الـ API.</p>
-    <label class="muted" for="m-key">مفتاح التشغيل (يُحفظ في متصفحك فقط)</label>
+    <h2 id="m-title" data-i="mTitle">تحديث البيانات</h2>
+    <p class="muted" data-i="mP">يشغّل الـ agent ويبحث في الويب ثم يقترح تعديلات. يستغرق عدة دقائق ويستهلك رصيد الـ API.</p>
+    <label class="muted" for="m-key" data-i="mKey">مفتاح التشغيل (يُحفظ في متصفحك فقط)</label>
     <input id="m-key" type="password" autocomplete="off">
-    <div class="group"><button type="button" class="btn" id="m-go">ابدأ التحديث</button><button type="button" class="btn sec2" id="m-close">إغلاق</button></div>
+    <div class="group"><button type="button" class="btn" id="m-go" data-i="mGo">ابدأ التحديث</button><button type="button" class="btn sec2" id="m-close" data-i="mClose">إغلاق</button></div>
     <p id="m-msg" role="status"></p>
   </div>
 </div>
@@ -211,25 +219,122 @@ footer{padding:20px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
 <script>
 (function(){
 var CFG=window.RADAR_CONFIG||{};
-var DATA=null;
-var COMP=[],CLIENTS=[];
+var DATA=null,COMP=[],CLIENTS=[];
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function safeUrl(u){return /^https?:\/\//i.test(String(u||""))?u:"#"}
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
 
-var KIND={direct:"منافس مباشر",partial:"منافس جزئي",supplier:"مورد منصة"};
-var THREAT={high:"خطورة عالية",med:"خطورة متوسطة",low:"خطورة منخفضة"};
-var TGA={listed:["p-ok","في قائمة الهيئة (2019)"],listed2:["p-warn","في قائمة ثانوية 2026"],claim:["p-warn","تدّعي الاعتماد"],unknown:["p-bad","غير مؤكد"],operator:["p-info","مشغلة وصل"]};
-var SIZE_AR={small:"صغير",medium:"متوسط",large:"كبير",unknown:"غير محدد"};
+/* ---------- اللغة ---------- */
+var S={
+ar:{
+ title:"رادار التليماتكس",lead:"من ينافسنا في تتبع المركبات وإدارة الأساطيل في السعودية، ومن العملاء الذين نستهدفهم ومع أي شركة يعملون الآن.",
+ updated:"آخر تحديث",updBtn:"حدّث البيانات",sections:"الأقسام",tabComp:"المنافسون",tabCli:"العملاء",tabUpd:"التحديثات",
+ tgaNote:'<b>اعتماد هيئة النقل شرط أساسي.</b> لا توجد قائمة رسمية كاملة أستطيع قراءتها آليًا. ما يظهر «في قائمة الهيئة» مأخوذ من نشرة صحفية قديمة (2019)، و«قائمة ثانوية 2026» من موقع مزوّد تتبع، وغيره ادعاء من الشركة. تحقق من <a href="https://www.tga.gov.sa/LicensedCompanies/LicensedCompany/7" target="_blank" rel="noopener">قائمة الهيئة الرسمية</a> قبل أي قرار.',
+ langnote:"",
+ fKind:"النوع",fThreat:"الخطورة",fTga:"هيئة النقل",fOther:"أخرى",newOnly:"جديد فقط",all:"الكل",
+ kDirect:"مباشر",kPartial:"جزئي",kSupplier:"مورد",tHigh:"عالية",tMed:"متوسطة",tLow:"منخفضة",tgaOk:"في قائمة أو مشغلة",tgaNo:"غير مؤكد",
+ KIND:{direct:"منافس مباشر",partial:"منافس جزئي",supplier:"مورد منصة"},
+ THREAT:{high:"خطورة عالية",med:"خطورة متوسطة",low:"خطورة منخفضة"},
+ TGA:{listed:"في قائمة الهيئة (2019)",listed2:"في قائمة ثانوية 2026",claim:"تدّعي الاعتماد",unknown:"غير مؤكد",operator:"مشغلة وصل"},
+ SIZE:{small:"صغير",medium:"متوسط",large:"كبير",unknown:"غير محدد"},
+ IMP:{high:"أثر عالٍ",med:"أثر متوسط",low:"أثر منخفض"},
+ unvH:"أسماء ذُكرت ولم أتحقق منها",unvP:"أسماء ظهرت من مصدر واحد أو لم أستطع فتح موقعها. لا تُحسب في العدّاد حتى نتأكد.",
+ sizeNote:"فئات الأسطول: <b>صغير</b> أقل من 50 مركبة، <b>متوسط</b> من 50 إلى 499، <b>كبير</b> 500 فأكثر. الرقم الحقيقي يظهر حين ينشره العميل، وغيره «تقديري» أو «غير محدد». الصغار أولًا لأنهم الأسهل في التحويل.",
+ fFleet:"الأسطول",fWith:"يعمل مع",fVendorA:"تصفية حسب الشركة",searchPh:"بحث بالاسم",
+ thClient:"العميل",thFleet:"الأسطول",thSector:"القطاع",thGov:"جهة حكومية",thNote:"ملاحظة ودليل",
+ noClients:"لا عملاء بهذه التصفية.",noneVendor:"عميل عادي",noneVendorLong:"عميل عادي (لا شركة)",
+ addH:"أضف عميلًا",lName:"اسم العميل",lFleet:"عدد المركبات (اتركه فارغًا إن لم يُعرف)",lSector:"القطاع",lGov:"جهة حكومية مرتبطة",lNote:"ملاحظة",markNew:"علّمه «جديد»",add:"أضف",
+ impBtn:"استيراد ملف محفوظ",impDone:"تم استيراد {n} عميل.",impNone:"لا جديد في الملف.",impBad:"ملف غير صالح.",
+ whereDb:"الإضافات تُحفظ في حسابك على claude.ai.",whereLocal:"الإضافات تُحفظ في هذا المتصفح فقط.",
+ added:"تمت الإضافة.",saveFail:"تعذر الحفظ. حاول مرة ثانية.",noPerm:"لا تملك صلاحية الإضافة في هذه الصفحة.",delFail:"تعذر الحذف.",dbSlow:"تعذر الوصول لقائمتك المحفوظة الآن.",dbFail:"تعذر قراءة قائمتك المحفوظة.",
+ expH:"تصدير إضافاتك إلى البيانات الدائمة",
+ expP:'إضافاتك محفوظة في هذا المتصفح فقط. هذا الملف يحوّلها إلى تعديلات جاهزة. احفظه باسم <b dir="ltr">patch.json</b> في مجلد المشروع ثم شغّل <b dir="ltr">python agent/update.py --patch patch.json</b> وارفع التغيير إلى GitHub. بعد الدمج تختفي نسختك المحلية المكررة تلقائيًا.',
+ dl:"تحميل الملف",copy:"نسخ النص",copied:"تم النسخ.",copyManual:"حدّد النص ونسخته بيدك (Ctrl+C).",dlHint:"إن لم ينزل الملف، انسخ النص من الأسفل واحفظه باسم patch.json.",expArea:"ملف التعديلات",
+ logoH:"صفحات فيها شعارات لم أقدر أقرأها",logoP:"افتح القسم، اقرأ الأسماء، وأضفها من النموذج أعلاه.",logoFleetoo:"قسم «عملاؤنا» في الصفحة الرئيسية",logoTracking:"قسم «Trusted by Fleets» (شعارات بلا نص بديل)",logoNoOpen:"لم أتمكن من فتح الموقع",
+ newsH:"أخبار وقرارات",logH:"سجل التحديثات",logP:"كل تحديث يحفظ نسخة كاملة من البيانات القديمة قبل التعديل. لا يُحذف شيء.",srcH:"المصادر",noNews:"لا أخبار.",
+ allDl:"تحميل نسخة كاملة من البيانات (JSON)",allHint:"إن لم ينزل الملف فالمتصفح يمنع التنزيل هنا.",
+ foot:"الأرقام المعلنة من الشركات مأخوذة كما نشرتها دون تدقيق مستقل. التحديث الآلي يعتمد على بحث الويب، ويُراجَع قبل الاعتماد.",
+ stComp:"منافسون",stHigh:"خطورة عالية",stCli:"عملاء",stSmall:"عملاء صغار",stNew:"جدد",
+ badgeNew:"جديد",badgeEdited:"محدّث",badgeMine:"أضفته أنت",whatNew:"ما الجديد",strong:"يتميز في",why:"لماذا هو تهديد أو لا:",secTga:"اعتماد هيئة النقل",secGov:"الربط الحكومي",secPrice:"الأسعار والعروض",secScale:"الحجم والانتشار",secClients:"عملاء معروفون",
+ veh:"مركبة",est:"تقديري",del:"حذف",noComp:"لا منافسين بهذه التصفية.",sep:"، ",
+ opAdd:"إضافة",opUpd:"تعديل",snapLink:"النسخة القديمة قبل هذا التحديث",srcLink:"المصدر",
+ loadFail:"تعذر تحميل data.json. افتح الصفحة عبر خادم (وليس كملف مباشر). ",
+ mTitle:"تحديث البيانات",mP:"يشغّل الـ agent ويبحث في الويب ثم يقترح تعديلات. يستغرق عدة دقائق ويستهلك رصيد الـ API.",mKey:"مفتاح التشغيل (يُحفظ في متصفحك فقط)",mGo:"ابدأ التحديث",mClose:"إغلاق",
+ mNeedKey:"أدخل مفتاح التشغيل.",mSending:"جارٍ الإرسال...",mFail:"فشل الطلب.",mStarted:"بدأ التحديث. سأتحقق من الحالة كل 20 ثانية...",mNoWorker:"تعذر الوصول للـ Worker.",
+ mDone:"انتهى. إن كان الوضع «طلب دمج» فافتح Pull Requests في GitHub وراجع التعديلات ثم ادمجها، وبعدها يظهر التحديث في الموقع خلال دقائق.",mEnded:"انتهى بحالة: {c}. راجع صفحة Actions.",mLong:"طال الانتظار. راجع صفحة Actions في GitHub.",mState:"الحالة: {s} (تحقق {n})",mNoStatus:"تعذر قراءة الحالة.",
+ themeAuto:"الوضع: تلقائي",themeLight:"الوضع: فاتح",themeDark:"الوضع: داكن"
+},
+en:{
+ title:"Telematics Radar",lead:"Who competes with us in vehicle tracking and fleet management in Saudi Arabia, and which clients we target and who they use today.",
+ updated:"Last updated",updBtn:"Update data",sections:"Sections",tabComp:"Competitors",tabCli:"Clients",tabUpd:"Updates",
+ tgaNote:'<b>TGA accreditation is essential.</b> No complete official list can be read automatically. "On TGA list" comes from an old press release (2019), "Secondary list 2026" from a tracking vendor\'s site, and anything else is the company\'s own claim. Check the <a href="https://www.tga.gov.sa/LicensedCompanies/LicensedCompany/7" target="_blank" rel="noopener">official TGA list</a> before any decision.',
+ langnote:"The interface is in English, but the data itself (competitor and client descriptions) is still written in Arabic.",
+ fKind:"Type",fThreat:"Threat",fTga:"TGA",fOther:"Other",newOnly:"New only",all:"All",
+ kDirect:"Direct",kPartial:"Partial",kSupplier:"Supplier",tHigh:"High",tMed:"Medium",tLow:"Low",tgaOk:"Listed or operator",tgaNo:"Unconfirmed",
+ KIND:{direct:"Direct competitor",partial:"Partial competitor",supplier:"Platform supplier"},
+ THREAT:{high:"High threat",med:"Medium threat",low:"Low threat"},
+ TGA:{listed:"On TGA list (2019)",listed2:"Secondary list 2026",claim:"Claims accreditation",unknown:"Unconfirmed",operator:"Wasl operator"},
+ SIZE:{small:"Small",medium:"Medium",large:"Large",unknown:"Unknown"},
+ IMP:{high:"High impact",med:"Medium impact",low:"Low impact"},
+ unvH:"Names mentioned but not verified",unvP:"Names from a single source or sites I could not open. Not counted until confirmed.",
+ sizeNote:"Fleet size: <b>small</b> under 50 vehicles, <b>medium</b> 50 to 499, <b>large</b> 500 or more. The real number shows only when the client publishes it; otherwise it is \"estimated\" or \"unknown\". Small fleets first because they are easiest to convert.",
+ fFleet:"Fleet",fWith:"Uses",fVendorA:"Filter by company",searchPh:"Search by name",
+ thClient:"Client",thFleet:"Fleet",thSector:"Sector",thGov:"Gov. body",thNote:"Note and evidence",
+ noClients:"No clients match this filter.",noneVendor:"Regular client",noneVendorLong:"Regular client (no company)",
+ addH:"Add a client",lName:"Client name",lFleet:"Number of vehicles (leave empty if unknown)",lSector:"Sector",lGov:"Linked government body",lNote:"Note",markNew:"Mark as \"new\"",add:"Add",
+ impBtn:"Import saved file",impDone:"Imported {n} client(s).",impNone:"Nothing new in the file.",impBad:"Invalid file.",
+ whereDb:"Additions are saved to your claude.ai account.",whereLocal:"Additions are saved in this browser only.",
+ added:"Added.",saveFail:"Could not save. Try again.",noPerm:"You do not have permission to add on this page.",delFail:"Could not delete.",dbSlow:"Could not reach your saved list right now.",dbFail:"Could not read your saved list.",
+ expH:"Export your additions to the permanent data",
+ expP:'Your additions are saved in this browser only. This file turns them into ready-made changes. Save it as <b dir="ltr">patch.json</b> in the project folder, run <b dir="ltr">python agent/update.py --patch patch.json</b>, then push to GitHub. After the merge your local duplicate disappears automatically.',
+ dl:"Download file",copy:"Copy text",copied:"Copied.",copyManual:"Select the text and copy it yourself (Ctrl+C).",dlHint:"If the file did not download, copy the text below and save it as patch.json.",expArea:"Patch file",
+ logoH:"Pages with logos I could not read",logoP:"Open the section, read the names, and add them with the form above.",logoFleetoo:"\"Our clients\" section on the home page",logoTracking:"\"Trusted by Fleets\" section (logos without alt text)",logoNoOpen:"Could not open the site",
+ newsH:"News and decisions",logH:"Update log",logP:"Every update keeps a full copy of the old data before the change. Nothing is deleted.",srcH:"Sources",noNews:"No news.",
+ allDl:"Download full data copy (JSON)",allHint:"If nothing downloaded, the browser blocks downloads here.",
+ foot:"Figures announced by companies are taken as published without independent verification. Automatic updates rely on web search and are reviewed before approval.",
+ stComp:"Competitors",stHigh:"High threat",stCli:"Clients",stSmall:"Small clients",stNew:"New",
+ badgeNew:"NEW",badgeEdited:"Updated",badgeMine:"Added by you",whatNew:"What's new",strong:"Strong at",why:"Why a threat or not:",secTga:"TGA accreditation",secGov:"Government links",secPrice:"Prices and offers",secScale:"Size and reach",secClients:"Known clients",
+ veh:"vehicles",est:"estimated",del:"Delete",noComp:"No competitors match this filter.",sep:", ",
+ opAdd:"Add",opUpd:"Update",snapLink:"Old copy before this update",srcLink:"Source",
+ loadFail:"Could not load data.json. Open the page through a server (not as a plain file). ",
+ mTitle:"Update data",mP:"Runs the agent, searches the web, then proposes changes. Takes a few minutes and uses API credit.",mKey:"Run key (stored in your browser only)",mGo:"Start update",mClose:"Close",
+ mNeedKey:"Enter the run key.",mSending:"Sending...",mFail:"Request failed.",mStarted:"Update started. Checking status every 20 seconds...",mNoWorker:"Could not reach the Worker.",
+ mDone:"Done. If the mode is a pull request, open Pull Requests on GitHub, review the changes and merge them; the update appears on the site within minutes.",mEnded:"Finished with status: {c}. Check the Actions page.",mLong:"Taking too long. Check the Actions page on GitHub.",mState:"Status: {s} (check {n})",mNoStatus:"Could not read the status.",
+ themeAuto:"Theme: auto",themeLight:"Theme: light",themeDark:"Theme: dark"
+}};
+var lang=(lsGet("radar.lang")==="en")?"en":"ar";
+function t(k,v){var x=(S[lang][k]!==undefined?S[lang][k]:S.ar[k]);if(typeof x==="string"&&v){Object.keys(v).forEach(function(n){x=x.replace("{"+n+"}",v[n])})}return x}
+function applyStatic(){
+  var d=document.documentElement;d.lang=lang;d.dir=lang==="ar"?"rtl":"ltr";document.body.style.direction=d.dir;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(e){e.textContent=t(e.getAttribute("data-i"))});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ih]"),function(e){e.innerHTML=t(e.getAttribute("data-ih"))});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ip]"),function(e){e.placeholder=t(e.getAttribute("data-ip"))});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ia]"),function(e){e.setAttribute("aria-label",t(e.getAttribute("data-ia")))});
+  $("lang-btn").textContent=lang==="ar"?"EN":"ع";
+  var ln=$("langnote");ln.hidden=lang==="ar";ln.textContent=t("langnote");
+  document.title=t("title");
+  themeLabel();
+}
+
+/* ---------- الوضع (فاتح/داكن/تلقائي) ---------- */
+var theme=lsGet("radar.theme");if(["auto","light","dark"].indexOf(theme)<0)theme="auto";
+function applyTheme(){
+  var r=document.documentElement;
+  if(theme==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",theme);
+}
+function themeLabel(){$("theme-btn").textContent=t(theme==="light"?"themeLight":theme==="dark"?"themeDark":"themeAuto")}
+
+var TGA_CLS={listed:"p-ok",listed2:"p-warn",claim:"p-warn",unknown:"p-bad",operator:"p-info"};
+var IMP_CLS={high:"p-bad",med:"p-warn",low:"p-ok"};
 var SIZE_ORDER={small:0,medium:1,large:2,unknown:3};
 var THREAT_ORDER={high:0,med:1,low:2};
 
-function compName(id){if(id==="none")return "عميل عادي";var c=COMP.filter(function(x){return x.id===id})[0];return c?c.name.split(" — ")[0].split(" (")[0]:id}
+function compName(id){if(id==="none")return t("noneVendor");var c=COMP.filter(function(x){return x.id===id})[0];return c?c.name.split(" — ")[0].split(" (")[0]:id}
 function sizeOf(c){
   if(typeof c.fleet==="number"&&c.fleet>0)return {cat:c.fleet<50?"small":c.fleet<500?"medium":"large",est:false,n:c.fleet};
-  if(c.est&&SIZE_AR[c.est])return {cat:c.est,est:true,n:null};
+  if(c.est&&S.ar.SIZE[c.est])return {cat:c.est,est:true,n:null};
   return {cat:"unknown",est:false,n:null};
 }
 function isEdited(x){return DATA&&x.updatedAt&&x.updatedAt===DATA.meta.updated&&DATA.changelog&&DATA.changelog.length>1}
@@ -241,9 +346,14 @@ function chips(host,key,opts){
   opts.forEach(function(o){
     var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=o[1];
     b.setAttribute("aria-pressed",String(fc[key]===o[0]));
-    b.addEventListener("click",function(){fc[key]=o[0];chips(host,key,opts);renderComp()});
+    b.addEventListener("click",function(){fc[key]=o[0];buildChips();renderComp()});
     h.appendChild(b);
   });
+}
+function buildChips(){
+  chips("f-kind","kind",[["all",t("all")],["direct",t("kDirect")],["partial",t("kPartial")],["supplier",t("kSupplier")]]);
+  chips("f-threat","threat",[["all",t("all")],["high",t("tHigh")],["med",t("tMed")],["low",t("tLow")]]);
+  chips("f-tga","tga",[["all",t("all")],["ok",t("tgaOk")],["no",t("tgaNo")]]);
 }
 function renderComp(){
   var list=COMP.filter(function(c){
@@ -255,20 +365,20 @@ function renderComp(){
     return true;
   }).sort(function(a,b){return THREAT_ORDER[a.threat]-THREAT_ORDER[b.threat]});
   var g=$("comp-grid");
-  if(!list.length){g.innerHTML='<div class="empty">لا منافسين بهذه التصفية.</div>';return}
+  if(!list.length){g.innerHTML='<div class="empty">'+esc(t("noComp"))+'</div>';return}
   g.innerHTML=list.map(function(c){
-    var t=TGA[c.tga]||TGA.unknown;
+    var tg=S.ar.TGA[c.tga]?c.tga:"unknown";
     var cl=CLIENTS.filter(function(x){return x.vendor===c.id}).map(function(x){return esc(x.name)});
-    return '<article class="card '+esc(c.threat)+'">'+(c.isNew?'<span class="badge-new" title="'+esc(c.newNote||"")+'">جديد</span>':'')+
-      '<div class="head"><h3>'+esc(c.name)+'</h3><span class="pill p-info">'+esc(KIND[c.kind]||"")+'</span><span class="pill '+(c.threat==="high"?"p-bad":c.threat==="med"?"p-warn":"p-ok")+'">'+esc(THREAT[c.threat]||"")+'</span>'+(isEdited(c)?'<span class="pill p-new">محدّث</span>':'')+'</div>'+
-      (c.isNew&&c.newNote?'<div class="sec"><span class="k">ما الجديد</span><p>'+esc(c.newNote)+'</p></div>':'')+
-      '<div class="sec"><span class="k">يتميز في</span><ul>'+(c.strengths||[]).map(function(s){return '<li>'+esc(s)+'</li>'}).join("")+'</ul></div>'+
-      '<div class="why"><b>لماذا هو تهديد أو لا:</b> '+esc(c.why)+'</div>'+
-      '<div class="sec"><span class="k">اعتماد هيئة النقل</span><div class="v"><span class="pill '+t[0]+'">'+t[1]+'</span> '+esc(c.tgaNote)+'</div></div>'+
-      '<div class="sec"><span class="k">الربط الحكومي</span><p>'+esc(c.gov)+'</p></div>'+
-      '<div class="sec"><span class="k">الأسعار والعروض</span><p>'+esc(c.price)+'</p></div>'+
-      '<div class="sec"><span class="k">الحجم والانتشار</span><p>'+esc(c.scale)+'</p></div>'+
-      (cl.length?'<div class="sec"><span class="k">عملاء معروفون</span><p>'+cl.join("، ")+'</p></div>':'')+
+    return '<article class="card '+esc(c.threat)+'">'+(c.isNew?'<span class="badge-new" title="'+esc(c.newNote||"")+'">'+esc(t("badgeNew"))+'</span>':'')+
+      '<div class="head"><h3>'+esc(c.name)+'</h3><span class="pill p-info">'+esc(t("KIND")[c.kind]||"")+'</span><span class="pill '+(c.threat==="high"?"p-bad":c.threat==="med"?"p-warn":"p-ok")+'">'+esc(t("THREAT")[c.threat]||"")+'</span>'+(isEdited(c)?'<span class="pill p-new">'+esc(t("badgeEdited"))+'</span>':'')+'</div>'+
+      (c.isNew&&c.newNote?'<div class="sec"><span class="k">'+esc(t("whatNew"))+'</span><p>'+esc(c.newNote)+'</p></div>':'')+
+      '<div class="sec"><span class="k">'+esc(t("strong"))+'</span><ul>'+(c.strengths||[]).map(function(s){return '<li>'+esc(s)+'</li>'}).join("")+'</ul></div>'+
+      '<div class="why"><b>'+esc(t("why"))+'</b> '+esc(c.why)+'</div>'+
+      '<div class="sec"><span class="k">'+esc(t("secTga"))+'</span><div class="v"><span class="pill '+TGA_CLS[tg]+'">'+esc(t("TGA")[tg])+'</span> '+esc(c.tgaNote)+'</div></div>'+
+      '<div class="sec"><span class="k">'+esc(t("secGov"))+'</span><p>'+esc(c.gov)+'</p></div>'+
+      '<div class="sec"><span class="k">'+esc(t("secPrice"))+'</span><p>'+esc(c.price)+'</p></div>'+
+      '<div class="sec"><span class="k">'+esc(t("secScale"))+'</span><p>'+esc(c.scale)+'</p></div>'+
+      (cl.length?'<div class="sec"><span class="k">'+esc(t("secClients"))+'</span><p>'+cl.join(t("sep"))+'</p></div>':'')+
       '<div class="links">'+(c.links||[]).map(function(l){return '<a href="'+esc(safeUrl(l[1]))+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>'}).join("")+'</div></article>';
   }).join("");
 }
@@ -278,9 +388,8 @@ var store={mode:"local",db:null,rows:[],
   load:function(){var r=[];try{r=JSON.parse(lsGet("radar.clients")||"[]")}catch(e){}this.rows=Array.isArray(r)?r:[]},
   save:function(){lsSet("radar.clients",JSON.stringify(this.rows))},
   add:function(o){
-    var self=this;
     if(this.mode==="db"){return this.db.collection("clients").add(o)}
-    o.id="u"+Date.now();this.rows.unshift(o);this.save();return Promise.resolve();
+    o.id="u"+Date.now()+Math.random().toString(36).slice(2,5);this.rows.unshift(o);this.save();return Promise.resolve();
   },
   del:function(id){
     if(this.mode==="db"){return this.db.collection("clients").doc(id).delete()}
@@ -296,13 +405,13 @@ function allClients(){
   var base=CLIENTS.map(function(c){return Object.assign({},c,{mine:false})});
   var mine=localRows().map(function(r){
     var f=Number(r.fleet);
-    return {id:r.id,name:r.name,vendor:r.vendor||"none",fleet:f>0?f:undefined,sector:r.sector||"غير محدد",gov:r.gov||"",note:r.note||"",isNew:!!r.isNew,mine:true};
+    return {id:r.id,name:r.name,vendor:r.vendor||"none",fleet:f>0?f:undefined,sector:r.sector||"",gov:r.gov||"",note:r.note||"",isNew:!!r.isNew,mine:true};
   });
   return mine.concat(base);
 }
 function sizeChips(){
   var h=$("c-size");h.innerHTML="";
-  [["all","الكل"],["small","صغير"],["medium","متوسط"],["large","كبير"],["unknown","غير محدد"]].forEach(function(o){
+  [["all",t("all")],["small",t("SIZE").small],["medium",t("SIZE").medium],["large",t("SIZE").large],["unknown",t("SIZE").unknown]].forEach(function(o){
     var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=o[1];
     b.setAttribute("aria-pressed",String(cs.size===o[0]));
     b.addEventListener("click",function(){cs.size=o[0];sizeChips();renderClients()});
@@ -325,11 +434,11 @@ function renderClients(){
   $("c-empty").hidden=rows.length>0;
   $("c-body").innerHTML=rows.map(function(c){
     var s=sizeOf(c);
-    var sizeTxt=s.n?('<b class="num">'+s.n.toLocaleString("en-US")+'</b> مركبة'):(s.est?'تقديري':'—');
-    var cat='<span class="pill '+(s.cat==="small"?"p-ok":s.cat==="medium"?"p-info":s.cat==="large"?"p-warn":"p-bad")+'">'+SIZE_AR[s.cat]+'</span>';
-    var v=c.vendor==="none"?'<span class="pill p-ok">عميل عادي</span>':'<span class="pill p-info">'+esc(compName(c.vendor))+'</span>';
-    var del=c.mine?'<button type="button" class="btn ghost" data-del="'+esc(c.id)+'">حذف</button>':'';
-    return '<tr><td><div class="nm">'+esc(c.name)+(c.isNew?'<span class="pill p-new">جديد</span>':'')+(isEdited(c)?'<span class="pill p-new">محدّث</span>':'')+(c.mine?'<span class="pill p-info">أضفته أنت</span>':'')+'</div></td>'+
+    var sizeTxt=s.n?('<b class="num">'+s.n.toLocaleString("en-US")+'</b> '+esc(t("veh"))):(s.est?esc(t("est")):'—');
+    var cat='<span class="pill '+(s.cat==="small"?"p-ok":s.cat==="medium"?"p-info":s.cat==="large"?"p-warn":"p-bad")+'">'+esc(t("SIZE")[s.cat])+'</span>';
+    var v=c.vendor==="none"?'<span class="pill p-ok">'+esc(t("noneVendor"))+'</span>':'<span class="pill p-info">'+esc(compName(c.vendor))+'</span>';
+    var del=c.mine?'<button type="button" class="btn ghost" data-del="'+esc(c.id)+'">'+esc(t("del"))+'</button>':'';
+    return '<tr><td><div class="nm">'+esc(c.name)+(c.isNew?'<span class="pill p-new">'+esc(t("badgeNew"))+'</span>':'')+(isEdited(c)?'<span class="pill p-new">'+esc(t("badgeEdited"))+'</span>':'')+(c.mine?'<span class="pill p-info">'+esc(t("badgeMine"))+'</span>':'')+'</div></td>'+
       '<td>'+v+'</td><td>'+cat+'<div class="muted">'+sizeTxt+'</div></td><td>'+esc(c.sector||"")+'</td><td>'+esc(c.gov||"—")+'</td>'+
       '<td>'+esc(c.note||"")+(c.link?' <a href="'+esc(safeUrl(c.link[0]))+'" target="_blank" rel="noopener">'+esc(c.link[1])+'</a>':'')+' '+del+'</td></tr>';
   }).join("");
@@ -359,26 +468,21 @@ function renderStats(){
   var all=allClients();
   var smallN=all.filter(function(c){return sizeOf(c).cat==="small"}).length;
   var newN=COMP.filter(function(c){return c.isNew}).length+all.filter(function(c){return c.isNew}).length;
-  $("stats").innerHTML=
-    '<div class="stat"><b>'+COMP.length+'</b><span>منافسون</span></div>'+
-    '<div class="stat"><b>'+COMP.filter(function(c){return c.threat==="high"}).length+'</b><span>خطورة عالية</span></div>'+
-    '<div class="stat"><b>'+all.length+'</b><span>عملاء</span></div>'+
-    '<div class="stat"><b>'+smallN+'</b><span>عملاء صغار</span></div>'+
-    '<div class="stat"><b>'+newN+'</b><span>جدد</span></div>';
+  function st(n,k){return '<div class="stat"><b>'+n+'</b><span>'+esc(t(k))+'</span></div>'}
+  $("stats").innerHTML=st(COMP.length,"stComp")+st(COMP.filter(function(c){return c.threat==="high"}).length,"stHigh")+st(all.length,"stCli")+st(smallN,"stSmall")+st(newN,"stNew");
 }
 
 /* ---------- التحديثات ---------- */
-var IMP={high:["p-bad","أثر عالٍ"],med:["p-warn","أثر متوسط"],low:["p-ok","أثر منخفض"]};
 function renderUpdates(){
   $("news").innerHTML=(DATA.news||[]).slice().sort(function(a,b){return a.date<b.date?1:-1}).map(function(n){
-    var i=IMP[n.impact]||IMP.low;
-    return '<div class="card"><div class="head"><h3>'+esc(n.title)+'</h3><span class="pill '+i[0]+'">'+i[1]+'</span></div><p class="muted">'+esc(n.date)+'</p><p>'+esc(n.summary)+'</p>'+(n.url?'<div class="links"><a href="'+esc(safeUrl(n.url))+'" target="_blank" rel="noopener">المصدر</a></div>':'')+'</div>';
-  }).join("")||'<div class="empty">لا أخبار.</div>';
+    var i=IMP_CLS[n.impact]?n.impact:"low";
+    return '<div class="card"><div class="head"><h3>'+esc(n.title)+'</h3><span class="pill '+IMP_CLS[i]+'">'+esc(t("IMP")[i])+'</span></div><p class="muted">'+esc(n.date)+'</p><p>'+esc(n.summary)+'</p>'+(n.url?'<div class="links"><a href="'+esc(safeUrl(n.url))+'" target="_blank" rel="noopener">'+esc(t("srcLink"))+'</a></div>':'')+'</div>';
+  }).join("")||'<div class="empty">'+esc(t("noNews"))+'</div>';
   $("changelog").innerHTML=(DATA.changelog||[]).slice().reverse().map(function(e){
     var ch=(e.changes||[]).map(function(c){
-      return '<li>'+(c.op==="add"?"إضافة":"تعديل")+' · '+esc(c.collection)+' · <b>'+esc(c.id)+'</b>'+(c.fields&&c.fields.length?' ('+esc(c.fields.join("، "))+')':'')+(c.reason?' — '+esc(c.reason):'')+'</li>';
+      return '<li>'+esc(c.op==="add"?t("opAdd"):t("opUpd"))+' · '+esc(c.collection)+' · <b>'+esc(c.id)+'</b>'+(c.fields&&c.fields.length?' ('+esc(c.fields.join(t("sep")))+')':'')+(c.reason?' — '+esc(c.reason):'')+'</li>';
     }).join("");
-    var snap=e.snapshot?'<a href="'+esc(safeUrl(e.snapshot))+'">النسخة القديمة قبل هذا التحديث</a>':'';
+    var snap=e.snapshot?'<a href="'+esc(safeUrl(e.snapshot))+'">'+esc(t("snapLink"))+'</a>':'';
     return '<div class="card"><div class="head"><h3>'+esc(e.date)+'</h3><span class="pill p-info">'+esc(e.by||"")+'</span></div><p>'+esc(e.summary||"")+'</p><ul>'+ch+'</ul>'+(snap?'<div class="links">'+snap+'</div>':'')+'</div>';
   }).join("");
   $("src").innerHTML=(DATA.sources||[]).map(function(s){return '<li><a href="'+esc(safeUrl(s[1]))+'" target="_blank" rel="noopener">'+esc(s[0])+'</a></li>'}).join("");
@@ -394,28 +498,41 @@ function route(){
   });
 }
 
-/* ---------- تطبيق البيانات ---------- */
-function applyData(d){
-  DATA=d;COMP=d.competitors||[];CLIENTS=d.clients||[];
-  $("updated").textContent="آخر تحديث "+(d.meta&&d.meta.updated||"");
-  var opts='<option value="all">الكل</option><option value="none">عميل عادي (لا شركة)</option>';
-  var form='<option value="none">عميل عادي (لا شركة)</option>';
+/* ---------- تطبيق البيانات والعرض ---------- */
+function fillVendors(){
+  var opts='<option value="all">'+esc(t("all"))+'</option><option value="none">'+esc(t("noneVendorLong"))+'</option>';
+  var form='<option value="none">'+esc(t("noneVendorLong"))+'</option>';
   COMP.forEach(function(c){var o='<option value="'+esc(c.id)+'">'+esc(compName(c.id))+'</option>';opts+=o;form+=o});
-  var cur=cs.vendor;$("c-vendor").innerHTML=opts;$("c-vendor").value=cur;$("a-vendor").innerHTML=form;
-  $("unverified").innerHTML=(d.unverified||[]).map(function(u){return '<div class="card"><h3>'+esc(u.n)+'</h3><p class="muted">'+esc(u.d)+'</p></div>'}).join("");
-  renderComp();renderClients();renderUpdates();
+  var cur=cs.vendor,cur2=$("a-vendor").value;$("c-vendor").innerHTML=opts;$("c-vendor").value=cur;$("a-vendor").innerHTML=form;if(cur2)$("a-vendor").value=cur2;
 }
+function renderAll(){
+  if(!DATA)return;
+  $("updated").textContent=t("updated")+" "+(DATA.meta&&DATA.meta.updated||"");
+  fillVendors();
+  $("unverified").innerHTML=(DATA.unverified||[]).map(function(u){return '<div class="card"><h3>'+esc(u.n)+'</h3><p class="muted">'+esc(u.d)+'</p></div>'}).join("");
+  buildChips();sizeChips();renderComp();renderClients();renderUpdates();
+  $("a-where").textContent=store.mode==="db"?t("whereDb"):t("whereLocal");
+}
+function applyData(d){DATA=d;COMP=d.competitors||[];CLIENTS=d.clients||[];renderAll()}
 function loadData(){
   if(window.__DATA__)return Promise.resolve(window.__DATA__);
   return fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()});
 }
+function download(name,text){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type:"application/json"}));
+  a.download=name;document.body.appendChild(a);a.click();a.remove();
+}
 
 /* ---------- تهيئة ---------- */
-chips("f-kind","kind",[["all","الكل"],["direct","مباشر"],["partial","جزئي"],["supplier","مورد"]]);
-chips("f-threat","threat",[["all","الكل"],["high","عالية"],["med","متوسطة"],["low","منخفضة"]]);
-chips("f-tga","tga",[["all","الكل"],["ok","في قائمة أو مشغلة"],["no","غير مؤكد"]]);
+applyTheme();applyStatic();
+$("theme-btn").addEventListener("click",function(){
+  theme=theme==="auto"?"light":theme==="light"?"dark":"auto";lsSet("radar.theme",theme);applyTheme();themeLabel();
+});
+$("lang-btn").addEventListener("click",function(){
+  lang=lang==="ar"?"en":"ar";lsSet("radar.lang",lang);applyStatic();renderAll();
+});
 $("f-new").addEventListener("click",function(){fc.isNew=!fc.isNew;this.setAttribute("aria-pressed",String(fc.isNew));renderComp()});
-sizeChips();
 $("c-vendor").addEventListener("change",function(){cs.vendor=this.value;renderClients()});
 $("c-new").addEventListener("click",function(){cs.isNew=!cs.isNew;this.setAttribute("aria-pressed",String(cs.isNew));renderClients()});
 $("c-q").addEventListener("input",function(){cs.q=this.value.trim();renderClients()});
@@ -423,23 +540,23 @@ window.addEventListener("hashchange",route);
 route();
 
 store.load();
-$("a-where").textContent="الإضافات تُحفظ في هذا المتصفح فقط.";
+$("a-where").textContent=t("whereLocal");
 if(window.claude&&window.claude.use){
   window.claude.use("db").then(function(db){
     if(!db)return;
-    store.mode="db";store.db=db;store.rows=[];$("a-where").textContent="الإضافات تُحفظ في حسابك على claude.ai.";
-    var timer=setTimeout(function(){$("a-msg").textContent="تعذر الوصول لقائمتك المحفوظة الآن."},10000);
+    store.mode="db";store.db=db;store.rows=[];$("a-where").textContent=t("whereDb");
+    var timer=setTimeout(function(){$("a-msg").textContent=t("dbSlow")},10000);
     db.collection("clients").orderBy("addedAt","desc").limit(500).onSnapshot(function(snap){
       clearTimeout(timer);
       store.rows=snap.docs.map(function(d){var o=d.data()||{};o.id=d.id;return o});
       if(DATA)renderClients();
-    },function(){clearTimeout(timer);$("a-msg").textContent="تعذر قراءة قائمتك المحفوظة."});
+    },function(){clearTimeout(timer);$("a-msg").textContent=t("dbFail")});
   }).catch(function(){});
 }
 $("c-body").addEventListener("click",function(e){
   var id=e.target&&e.target.getAttribute&&e.target.getAttribute("data-del");
   if(!id)return;
-  store.del(id).then(function(){renderClients()}).catch(function(){$("a-msg").textContent="تعذر الحذف."});
+  store.del(id).then(function(){renderClients()}).catch(function(){$("a-msg").textContent=t("delFail")});
 });
 $("addform").addEventListener("submit",function(e){
   e.preventDefault();
@@ -448,33 +565,57 @@ $("addform").addEventListener("submit",function(e){
   var data={name:name,vendor:$("a-vendor").value,fleet:f>0?f:null,sector:$("a-sector").value.trim(),gov:$("a-gov").value.trim(),note:$("a-note").value.trim(),isNew:$("a-new").checked,addedAt:Date.now()};
   $("a-btn").disabled=true;
   store.add(data).then(function(){
-    $("addform").reset();$("a-msg").textContent="تمت الإضافة.";renderClients();
+    $("addform").reset();$("a-msg").textContent=t("added");renderClients();
   }).catch(function(err){
-    $("a-msg").textContent=(err&&err.code==="invalid_argument")?"لا تملك صلاحية الإضافة في هذه الصفحة.":"تعذر الحفظ. حاول مرة ثانية.";
+    $("a-msg").textContent=(err&&err.code==="invalid_argument")?t("noPerm"):t("saveFail");
   }).then(function(){$("a-btn").disabled=false});
 });
-
 $("x-copy").addEventListener("click",function(){
-  var t=$("x-text");
-  function fallback(){t.select();$("x-msg").textContent="حدّد النص ونسخته بيدك (Ctrl+C).";}
-  try{navigator.clipboard.writeText(t.value).then(function(){$("x-msg").textContent="تم النسخ."},fallback)}catch(e){fallback()}
+  var tx=$("x-text");
+  function fallback(){tx.select();$("x-msg").textContent=t("copyManual")}
+  try{navigator.clipboard.writeText(tx.value).then(function(){$("x-msg").textContent=t("copied")},fallback)}catch(e){fallback()}
 });
 $("x-dl").addEventListener("click",function(){
-  try{
-    var a=document.createElement("a");
-    a.href=URL.createObjectURL(new Blob([$("x-text").value],{type:"application/json"}));
-    a.download="patch.json";document.body.appendChild(a);a.click();a.remove();
-    $("x-msg").textContent="إن لم ينزل الملف، انسخ النص من الأسفل واحفظه باسم patch.json.";
-  }catch(e){$("x-msg").textContent="انسخ النص من الأسفل واحفظه باسم patch.json."}
+  try{download("patch.json",$("x-text").value);$("x-msg").textContent=t("dlHint")}catch(e){$("x-msg").textContent=t("dlHint")}
+});
+$("all-dl").addEventListener("click",function(){
+  try{download("data-"+((DATA&&DATA.meta&&DATA.meta.updated)||"backup")+".json",JSON.stringify(DATA,null,1));$("all-msg").textContent=t("allHint")}catch(e){$("all-msg").textContent=t("allHint")}
+});
+/* استيراد ملف محفوظ: ملف patch.json أو ملف فيه قائمة عملاء */
+$("imp-btn").addEventListener("click",function(){$("imp-file").click()});
+$("imp-file").addEventListener("change",function(){
+  var file=this.files&&this.files[0];this.value="";if(!file)return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    var j;try{j=JSON.parse(rd.result)}catch(e){$("a-msg").textContent=t("impBad");return}
+    var items=[];
+    if(j&&Array.isArray(j.ops))j.ops.forEach(function(o){if(o&&o.collection==="clients"&&o.item)items.push(o.item)});
+    else if(j&&Array.isArray(j.clients))items=j.clients;
+    else if(Array.isArray(j))items=j;
+    var have={};CLIENTS.concat(store.rows).forEach(function(c){have[normName(c.name)]=1});
+    var fresh=items.filter(function(x){return x&&typeof x.name==="string"&&x.name.trim()&&!have[normName(x.name)]&&(have[normName(x.name)]=1)});
+    if(!items.length){$("a-msg").textContent=t("impBad");return}
+    if(!fresh.length){$("a-msg").textContent=t("impNone");return}
+    var vend={none:1};COMP.forEach(function(c){vend[c.id]=1});
+    var p=Promise.resolve();
+    fresh.forEach(function(x,i){
+      var f=Number(x.fleet);
+      var row={name:String(x.name).trim().slice(0,120),vendor:vend[x.vendor]?x.vendor:"none",fleet:f>0?Math.floor(f):null,sector:String(x.sector||"").slice(0,80),gov:String(x.gov||"").slice(0,80),note:String(x.note||"").slice(0,300),isNew:!!x.isNew,addedAt:Date.now()+i};
+      p=p.then(function(){return store.add(row)});
+    });
+    p.then(function(){$("a-msg").textContent=t("impDone",{n:fresh.length});renderClients()}).catch(function(){$("a-msg").textContent=t("saveFail")});
+  };
+  rd.readAsText(file);
 });
 
 loadData().then(applyData).catch(function(err){
-  $("comp-grid").innerHTML='<div class="empty">تعذر تحميل data.json. افتح الصفحة عبر خادم (وليس كملف مباشر). '+esc(err.message)+'</div>';
+  $("comp-grid").innerHTML='<div class="empty">'+esc(t("loadFail")+err.message)+'</div>';
 });
 
 /* ---------- زر التحديث ---------- */
 var busy=false,pollT=null;
-function mmsg(t,bad){var m=$("m-msg");m.textContent=t;m.style.color=bad?"var(--bad)":"var(--fg)"}
+function mmsg(m,bad){var el=$("m-msg");el.textContent=m;el.style.color=bad?"var(--bad)":"var(--fg)"}
+function base(){return CFG.WORKER_URL.replace(/\/$/,"")}
 if(CFG.WORKER_URL){
   $("upd-btn").hidden=false;
   $("upd-btn").addEventListener("click",function(){
@@ -483,27 +624,26 @@ if(CFG.WORKER_URL){
   $("m-close").addEventListener("click",function(){$("modal").hidden=true;if(pollT){clearTimeout(pollT);pollT=null}busy=false;$("m-go").disabled=false});
   $("m-go").addEventListener("click",function(){
     if(busy)return;
-    var key=$("m-key").value.trim();if(!key){mmsg("أدخل مفتاح التشغيل.",true);return}
-    lsSet("radar.key",key);busy=true;$("m-go").disabled=true;mmsg("جارٍ الإرسال...");
-    fetch(CFG.WORKER_URL.replace(/\/$/,"")+"/trigger",{method:"POST",headers:{"X-Radar-Key":key}})
+    var key=$("m-key").value.trim();if(!key){mmsg(t("mNeedKey"),true);return}
+    lsSet("radar.key",key);busy=true;$("m-go").disabled=true;mmsg(t("mSending"));
+    fetch(base()+"/trigger",{method:"POST",headers:{"X-Radar-Key":key}})
       .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
       .then(function(x){
-        if(!x.ok){mmsg(x.j.error||"فشل الطلب.",true);busy=false;$("m-go").disabled=false;return}
-        mmsg("بدأ التحديث. سأتحقق من الحالة كل 20 ثانية...");
-        poll(key,0);
-      }).catch(function(){mmsg("تعذر الوصول للـ Worker.",true);busy=false;$("m-go").disabled=false});
+        if(!x.ok){mmsg(x.j.error||t("mFail"),true);busy=false;$("m-go").disabled=false;return}
+        mmsg(t("mStarted"));poll(key,0);
+      }).catch(function(){mmsg(t("mNoWorker"),true);busy=false;$("m-go").disabled=false});
   });
 }
 function poll(key,n){
   pollT=setTimeout(function(){
-    fetch(CFG.WORKER_URL.replace(/\/$/,"")+"/status",{headers:{"X-Radar-Key":key}}).then(function(r){return r.json()}).then(function(j){
+    fetch(base()+"/status",{headers:{"X-Radar-Key":key}}).then(function(r){return r.json()}).then(function(j){
       if(j.status==="completed"){
         busy=false;$("m-go").disabled=false;
-        if(j.conclusion==="success"){mmsg("انتهى. إن كان الوضع «طلب دمج» فافتح Pull Requests في GitHub وراجع التعديلات ثم ادمجها، وبعدها يظهر التحديث في الموقع خلال دقائق."+(CFG.REPO_URL?"":""))}
-        else mmsg("انتهى بحالة: "+(j.conclusion||"غير معروفة")+". راجع صفحة Actions.",true);
-      }else if(n>45){mmsg("طال الانتظار. راجع صفحة Actions في GitHub.",true);busy=false;$("m-go").disabled=false}
-      else{mmsg("الحالة: "+(j.status||"…")+" (تحقق "+(n+1)+")");poll(key,n+1)}
-    }).catch(function(){mmsg("تعذر قراءة الحالة.",true);busy=false;$("m-go").disabled=false});
+        if(j.conclusion==="success")mmsg(t("mDone"));
+        else mmsg(t("mEnded",{c:j.conclusion||"?"}),true);
+      }else if(n>45){mmsg(t("mLong"),true);busy=false;$("m-go").disabled=false}
+      else{mmsg(t("mState",{s:j.status||"…",n:n+1}));poll(key,n+1)}
+    }).catch(function(){mmsg(t("mNoStatus"),true);busy=false;$("m-go").disabled=false});
   },20000);
 }
 })();
