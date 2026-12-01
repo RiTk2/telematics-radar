@@ -1,0 +1,63 @@
+name: update-data
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "pr = ينشئ طلب دمج للمراجعة (الأسلم)، direct = يحفظ مباشرة"
+        type: choice
+        options: [pr, direct]
+        default: pr
+      focus:
+        description: "تركيز اختياري، مثال: شركات التأجير في جدة"
+        required: false
+        default: ""
+  # لتحديث تلقائي شهري، أزل التعليق عن السطرين التاليين:
+  # schedule:
+  #   - cron: "0 6 1 * *"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r agent/requirements.txt
+      - name: Run agent
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RADAR_FOCUS: ${{ github.event.inputs.focus }}
+          RADAR_MODEL: ${{ vars.RADAR_MODEL || 'claude-sonnet-5-5' }}
+          RADAR_MAX_SEARCHES: ${{ vars.RADAR_MAX_SEARCHES || '20' }}
+        run: python agent/update.py
+      - name: Check JSON
+        run: python -c "import json;json.load(open('site/data.json',encoding='utf-8'))"
+      - name: Open pull request
+        if: ${{ (github.event.inputs.mode || 'pr') == 'pr' }}
+        uses: peter-evans/create-pull-request@v7
+        with:
+          add-paths: site/
+          branch: data-update/${{ github.run_id }}
+          title: "تحديث بيانات الرادار"
+          commit-message: "data: تحديث آلي للرادار"
+          body-path: agent/last_run.md
+          delete-branch: true
+      - name: Commit directly
+        if: ${{ (github.event.inputs.mode || 'pr') == 'direct' }}
+        run: |
+          git config user.name "radar-agent"
+          git config user.email "radar-agent@users.noreply.github.com"
+          git add site/
+          git diff --cached --quiet && echo "no changes" && exit 0
+          git commit -m "data: تحديث آلي للرادار"
+          git push

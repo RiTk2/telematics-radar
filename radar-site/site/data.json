@@ -1,0 +1,899 @@
+{
+ "meta": {
+  "version": 1,
+  "updated": "2026-12-01",
+  "title": "رادار التليماتكس"
+ },
+ "competitors": [
+  {
+   "id": "fleetoo",
+   "name": "Fleetoo — فليتوو",
+   "kind": "direct",
+   "threat": "high",
+   "tga": "claim",
+   "tgaNote": "تقول إنها تحمل رخصة وصل. لم أجد اسمها في القوائم المنشورة.",
+   "gov": "وصل، تم، قوى، زاتكا، لوجستي (حسب موقعها)",
+   "price": "غير معلن. تُحدد بالفئة: 1–49، 50–200، 201–500، أكثر من 500 مركبة.",
+   "scale": "تدّعي أكثر من 15,000 مركبة وتوفيرًا تشغيليًا 30%، وتتوسع حتى 5,000 مركبة للعميل الواحد.",
+   "strengths": [
+    "منصة واحدة: تتبع وصيانة ووقود وفحص وتأجير واتصالات",
+    "إصدار وتجديد كرت التشغيل من نفس المنصة",
+    "عرض تجريبي في 30 دقيقة ومحتوى عربي كثيف (مدونة وندوات)",
+    "أجهزة متنوعة: OBD بدون فني، أجهزة مقاومة للحرارة، جهاز أصول"
+   ],
+   "why": "نفس جمهورنا (التأجير واللوجستيات) وتربط الامتثال بالحل، وتسويقها الرقمي أقوى منا. هي أقرب منافس في الفكرة.",
+   "links": [
+    [
+     "الرئيسية",
+     "https://fleetoo.sa/"
+    ],
+    [
+     "لماذا فليتوو",
+     "https://fleetoo.sa/company/why-fleetoo"
+    ],
+    [
+     "دليل وصل",
+     "https://fleetoo.sa/blog/%D9%85%D9%86%D8%B5%D8%A9-%D9%88%D8%B5%D9%84-%D8%A7%D9%84%D9%86%D9%82%D9%84-%D8%A7%D9%84%D9%85%D9%88%D8%AC%D9%87"
+    ]
+   ],
+   "updatedAt": "2026-11-18"
+  },
+  {
+   "id": "afaqy",
+   "name": "Afaqy — آفاقي",
+   "kind": "direct",
+   "threat": "high",
+   "tga": "listed",
+   "tgaNote": "اسم مشابه (آفاقي/أفاقي) في نشرة الهيئة 2019. تأكد أنها نفس الشركة.",
+   "gov": "وزارة الحج وبرنامج حافلات التعليم (من منشور ثانوي)",
+   "price": "بعرض سعر فقط.",
+   "scale": "رياض، منذ 2005. تدّعي 320 ألف جهاز و3,500 عميل (مصدر ثانوي من منافس).",
+   "strengths": [
+    "أقدم من أغلب المنافسين وحضور حكومي قوي",
+    "نطاق عملاء كبير يتعامل مع أساطيل ألف مركبة وأكثر",
+    "ربط وصل في تقارير الامتثال (ادعاء)"
+   ],
+   "why": "الأقوى في العقود الحكومية والمؤسسية. نقاط ضعفها المنشورة (واجهة إنجليزية أولًا، منتجات بحسابات منفصلة، مبيعات بطيئة) جاءت من مدونة منافس، فخذها بحذر. فرصتنا عندها الأساطيل الصغيرة التي لا تصل إليها مبيعاتها الطويلة.",
+   "links": [
+    [
+     "IOTee (مقارنة)",
+     "https://iotee.co/en/blog/best-fleet-management-companies-saudi-arabia-2026"
+    ],
+    [
+     "قائمة 2019",
+     "https://ajel.sa/local/xnmhbn"
+    ]
+   ],
+   "updatedAt": "2026-11-18"
+  },
+  {
+   "id": "tracking",
+   "name": "Tracking — تراكينق (tracking.me)",
+   "kind": "direct",
+   "threat": "high",
+   "tga": "listed2",
+   "tgaNote": "اسمها القانوني (الحلول المبردة) في قائمة 2026 على موقع تراكيفاي، وهو مصدر ثانوي.",
+   "gov": "وصل (شهادة عميل). لم تذكر هيئة النقل نصًا.",
+   "price": "جهاز مع ربط هيئة النقل بسعر 650 ريالًا في إعلان على السوق المفتوح. لا أسعار منصة معلنة.",
+   "scale": "جدة. 6 براءات اختراع مسجلة. عملاء من تأجير ومدارس ومقاولات. تقترح عقدًا على لومي (34 ألف مركبة).",
+   "strengths": [
+    "أجهزة معتمدة «صُنع في السعودية» بوضع طاقة ذكي يدوم أيامًا إلى أشهر",
+    "مساعد ذكاء اصطناعي (Fleeti) وتنبؤ بالأعطال وتقييم سلوك السائق وتكلفة الخمول",
+    "بطاقة RFID تمنع التعبئة أو التشغيل غير المصرح",
+    "تركيب يحترم ضمان المركبة وتكامل مع ERP وHR"
+   ],
+   "why": "تجمع الاعتماد والمنصة والعملاء المسمّين، وفي نفس مدينتنا. تظهر قدرة على استهداف الأساطيل الكبيرة جدًا.",
+   "links": [
+    [
+     "الموقع",
+     "https://www.tracking.me"
+    ],
+    [
+     "عرض لومي",
+     "https://lumirental.tracking.me/"
+    ]
+   ],
+   "updatedAt": "2026-11-18"
+  },
+  {
+   "id": "zain",
+   "name": "Zain KSA — زين",
+   "kind": "direct",
+   "threat": "high",
+   "tga": "unknown",
+   "tgaNote": "غير مذكور في المصادر. مرخصة كمشغل اتصالات.",
+   "gov": "لم تُذكر.",
+   "price": "غير معلن.",
+   "scale": "أُطلق في أبريل 2024. أجهزة تُصنّع وتُجمّع محليًا، والبيانات على Zain Cloud. شراكة مع Pioneers Systems لإنترنت الأشياء. (الإعلان بتاريخ 17 أبريل 2024؛ لم أجد أرقام عملاء).",
+   "strengths": [
+    "أول مشغل يقدم نظامًا وطنيًا للأعمال",
+    "استضافة البيانات داخل المملكة",
+    "شبكة وفرق مبيعات للمؤسسات"
+   ],
+   "why": "قدرتها على البيع للمؤسسات الكبيرة عبر عقود الاتصالات تجعلها خطرًا على الأساطيل الكبيرة، لا على الصغيرة.",
+   "links": [
+    [
+     "إعلان زين",
+     "https://sa.zain.com/en/all-news/zain-ksa-unveils-100-saudi-made-fleet-management-system"
+    ]
+   ],
+   "updatedAt": "2026-12-01"
+  },
+  {
+   "id": "elm",
+   "name": "Elm — علم",
+   "kind": "direct",
+   "threat": "high",
+   "tga": "operator",
+   "tgaNote": "طوّرت منصة وصل التي تفرضها الهيئة، وليست مزودًا عاديًا. اسم «العلم لأمن المعلومات» ظهر في قائمة ثانوية.",
+   "gov": "وصل (مشغلة)، وزارة النقل، SDAIA (حسب مقارنة ثانوية)",
+   "price": "غير عام.",
+   "scale": "شراكة مع بترومين (أكتوبر 2024) لحلول أساطيل رقمية.",
+   "strengths": [
+    "تتحكم في قناة الامتثال نفسها",
+    "شراكات حكومية وكبرى",
+    "استثمار عام"
+   ],
+   "why": "لا ننافسها في الربط الحكومي. تضر الأساطيل الحكومية والكبيرة، والمنتج جزء من محفظتها لا تخصصها الأول.",
+   "links": [
+    [
+     "شراكة بترومين",
+     "https://saudigazette.com.sa/article/646273/BUSINESS/Strategic-partnership-between-Elm-and-Petromin-to-deliver-innovative-digital-fleet-management-solutions"
+    ]
+   ],
+   "updatedAt": "2026-11-18"
+  },
+  {
+   "id": "tawasol",
+   "name": "Tawasol Riyadh — تواصل الرياض",
+   "kind": "direct",
+   "threat": "med",
+   "tga": "listed",
+   "tgaNote": "«شركة تواصل الرياض» في نشرة الهيئة 2019.",
+   "gov": "وصل (من قائمة التأهيل). مدرجة في سجل هيئة الغذاء والدواء بتاريخ 20/04/2026، دون تفاصيل المجال.",
+   "price": "غير معلن.",
+   "scale": "لم أستطع فتح موقعها ولا أعرف حجمها.",
+   "strengths": [
+    "مؤهلة لدى الهيئة منذ بدء الإلزام",
+    "سجل لدى هيئة الغذاء والدواء قد يعني حلول مراقبة حرارة وتبريد (لم أتحقق)"
+   ],
+   "why": "المعتمدون القدماء يملكون قاعدة عملاء إلزامية من الشاحنات. خطرها يقاس بعدد عملائها الذي لا أعرفه.",
+   "links": [
+    [
+     "الموقع",
+     "http://www.tawasolmap.com/"
+    ],
+    [
+     "سجل الغذاء والدواء",
+     "https://sfda.gov.sa/en/node/18981"
+    ]
+   ],
+   "updatedAt": "2026-11-18"
+  },
+  {
+   "id": "zard",
+   "name": "ZARD — زارد",
+   "kind": "direct",
+   "threat": "med",
+   "tga": "unknown",
+   "tgaNote": "تذكر ترخيص هيئة الاتصالات (CST). لا تذكر هيئة النقل.",
+   "gov": "لم تُذكر. تذكر البلديات كحالة استخدام.",
+   "price": "جهاز OBD (R56L) بنحو 257 ريالًا وباقة Fleet بـ 12,000 ريال (المدة غير مذكورة) عبر متجر BSTA. كاميرات V6/V7/V8 معروضة.",
+   "scale": "أسطول من 5 إلى 5,000 مركبة. دراسة حالة لموزع بأكثر من 40 فانًا.",
+   "strengths": [
+    "كاميرات ذكاء اصطناعي بتقنية ADAS وDMS ببث 4G",
+    "حفظ سجل الرحلات 180 يومًا",
+    "دعم عربي وإنجليزي ومتجر أجهزة جاهز"
+   ],
+   "why": "أقوى في الكاميرات والأجهزة منها في الامتثال. تنافس مباشرة الأساطيل الصغيرة بأسعار معلنة. غياب اعتماد الهيئة يحدّها.",
+   "links": [
+    [
+     "الحلول",
+     "https://zard.sa/en/solutions/gps-tracking-for-fleet-management"
+    ],
+    [
+     "متجر BSTA",
+     "https://bsta.sa/en/zard-faq/"
+    ]
+   ],
+   "updatedAt": "2026-11-18"
+  },
+  {
+   "id": "fit",
+   "name": "FIT — فيت",
+   "kind": "direct",
+   "threat": "med",
+   "tga": "unknown",
+   "tgaNote": "لم أجد ذكرًا.",
+   "gov": "لم تُذكر.",
+   "price": "غير معلن.",
+   "scale": "الخبر، مع مكاتب في البحرين والأردن والإمارات. تستخدم أجهزة Teltonika وتعيد بيع Mobiliz.",
+   "strengths": [
+    "أجهزة Teltonika مع منصة سحابية",
+    "حل بسيط للأساطيل الصغيرة والمتوسطة (Mobiliz)",
+    "مراقبة سلامة السائق بالذكاء الاصطناعي"
+   ],
+   "why": "قوية في المنطقة الشرقية، وتنافس على الشريحة الصغيرة والمتوسطة التي نستهدفها.",
+   "links": [
+    [
+     "الموقع",
+     "https://fitgps.com/"
+    ]
+   ],
+   "updatedAt": "2026-11-18"
+  },
+  {
+   "id": "tektronix",
+   "name": "Tektronix Technologies",
+   "kind": "partial",
+   "threat": "med",
+   "tga": "unknown",
+   "tgaNote": "لا اعتماد مذكور. تذكر «فنيين معتمدين» فقط.",
+   "gov": "لم تُذكر.",
+   "price": "بعرض سعر: رد خلال 24 ساعة ومقترح خلال 48 ساعة.",
+   "scale": "تغطية 13 منطقة وتركيب في 20 مدينة (ادعاء). نموذج الطلب يبدأ من 1–10 مركبات.",
+   "strengths": [
+    "كاميرات حافلات مدرسية مع RFID وإشعار أولياء الأمور",
+    "كاميرات 360° للمركبات الثقيلة وMDVR",
+    "كاميرا ADAS وDMS في جهاز واحد وحساسات خزان وحرارة"
+   ],
+   "why": "تتخصص في الكاميرات والنقل المدرسي وتغطي قطاعات كثيرة (إسعاف، موانئ، نفايات). تهددنا إن كان عملاؤنا ذوي أساطيل كاميرات.",
+   "links": [
+    [
+     "الحلول",
+     "https://tektronix.sa/solutions-telematics.html"
+    ]
+   ],
+   "updatedAt": "2026-11-18"
+  },
+  {
+   "id": "fleetplus",
+   "name": "Fleet Plus (كفارات بلس)",
+   "kind": "partial",
+   "threat": "med",
+   "tga": "unknown",
+   "tgaNote": "لا اعتماد مذكور.",
+   "gov": "لا ربط. تصدّر تقارير للمراجعة والمناقصات.",
+   "price": "غير معلن. تحليل مجاني وحاسبة توفير.",
+   "scale": "تبدأ من 5 مركبات. ادعاء توفير نحو 30% واسترداد الاشتراك في 90 يومًا.",
+   "strengths": [
+    "شبكة معلنة بأكثر من 5,000 محطة وقود ومزود خدمة",
+    "حدود وقود يومية وتنبيه الاستهلاك غير الطبيعي",
+    "جدولة صيانة بالكيلومتر والتاريخ، وتطبيق سائق بأربع لغات",
+    "إعداد خلال 48 ساعة"
+   ],
+   "why": "تستهدف الأساطيل الصغيرة بالوقود والصيانة دون تتبع GPS ثقيل. تنافس في نفس الشريحة التي نريدها.",
+   "links": [
+    [
+     "الصفحة",
+     "https://kafaratplus.com/en/blogs/No-Why-Fleet-Plus-is-the-Best-Fleet-Management-System-in-Saudi-Arabia-2026-Data/69a340a8ca5cd44b5ebbe340"
+    ]
+   ],
+   "updatedAt": "2026-11-18"
+  },
+  {
+   "id": "sts",
+   "name": "Saudi Tracking Solutions",
+   "kind": "direct",
+   "threat": "low",
+   "tga": "unknown",
+   "tgaNote": "لا اعتماد مذكور.",
+   "gov": "لم تُذكر.",
+   "price": "غير معلن.",
+   "scale": "حالة غير مسماة لأسطول 700 شاحنة في عدة مدن (وفر وقودًا 20% وقلّل الأعطال 30%، ادعاء).",
+   "strengths": [
+    "أجهزة تتبع من تصنيعها",
+    "صيانة تنبؤية وخوارزميات سلوك السائق",
+    "حساسات حرارة وRFID"
+   ],
+   "why": "لا أرى عملاء مسمّين ولا اعتمادًا، فخطورتها منخفضة الآن.",
+   "links": [
+    [
+     "الصفحة",
+     "https://tracking.sa/smart-fleet-management-iot-solutions/"
+    ]
+   ],
+   "updatedAt": "2026-11-18"
+  },
+  {
+   "id": "wialon",
+   "name": "Wialon (Gurtam)",
+   "kind": "supplier",
+   "threat": "med",
+   "tga": "unknown",
+   "isNew": true,
+   "newNote": "مركز بيانات سعودي في 6 أغسطس 2026",
+   "tgaNote": "منصة برمجية وليست شركة تتبع. يعمل عبر شركاء.",
+   "gov": "إعادة إرسال مباشرة إلى وصل مضمنة (جديد).",
+   "price": "عبر الشركاء.",
+   "scale": "أكثر من 40 شركة محلية شريكة وأكثر من 100,000 مركبة في المملكة، ونمو مركباته المتصلة أكثر من 50% في 2025 (حسب إعلانه، تهاوُل تك 3 سبتمبر 2026).",
+   "strengths": [
+    "بيانات داخل المملكة (Wialon Hosting وLite)",
+    "إرسال وصل جاهز دون برمجة من الشريك",
+    "آلاف موديلات الأجهزة مدعومة",
+    "يبقى Wialon Local متاحًا لمن يريد استضافة خاصة"
+   ],
+   "why": "يخفض عقبة الدخول: أي مزود صغير يستطيع الآن تقديم تتبع ملتزم بوصل بسرعة. توقع منافسين جددًا بأسعار منخفضة. وهو مورد محتمل لنا أيضًا.",
+   "links": [
+    [
+     "الإعلان",
+     "https://wialon.com/en/blog/wialon-data-center-saudi-arabia"
+    ],
+    [
+     "تهاوُل تك",
+     "https://www.tahawultech.com/industry/technology/saudi-arabias-transport-rules-are-reshaping-where-fleet-data-lives/"
+    ]
+   ],
+   "updatedAt": "2026-12-01"
+  },
+  {
+   "id": "saphyroo",
+   "name": "Saphyroo",
+   "kind": "direct",
+   "threat": "low",
+   "tga": "unknown",
+   "isNew": true,
+   "newNote": "توسعت إلى السعودية في فبراير 2026",
+   "tgaNote": "لا يُذكر وصل ولا الهيئة.",
+   "gov": "لم تُذكر.",
+   "price": "غير معلن.",
+   "scale": "أسترالية. موقع سعودي وإعداد عن بعد. لا عملاء مسمّين.",
+   "strengths": [
+    "إثبات التسليم بالصور والموقع",
+    "كشف التعب واستخدام الهاتف داخل الكابينة",
+    "فحص الصيانة بالصور"
+   ],
+   "why": "جديدة دون اعتماد ظاهر، لذلك لا خطر قريبًا. راقب إن حصلت على وصل.",
+   "links": [
+    [
+     "الخبر",
+     "https://business.ricentral.com/ricentral/article/getnews-2026-2-17-saphyroo-expands-into-saudi-arabia-with-a-rollout-for-fleet-operations-teams"
+    ]
+   ],
+   "updatedAt": "2026-11-18"
+  },
+  {
+   "id": "iotee",
+   "name": "IOTee",
+   "kind": "direct",
+   "threat": "low",
+   "tga": "unknown",
+   "tgaNote": "تقول إن بياناتها «جاهزة لوصل». لا اعتماد.",
+   "gov": "تقارير لمراجعات الهيئة (ادعاء).",
+   "price": "لكل مركبة دون حد أدنى. لا أرقام.",
+   "scale": "10 إلى 500+ مركبة. تعترف بأنها لا تخدم عملاء في السعودية بعد.",
+   "strengths": [
+    "تطبيق ثنائي اللغة: GPS ووقود وكاميرات وصيانة"
+   ],
+   "why": "بلا قاعدة عملاء سعودية. تنشر مقارنات تصنّف نفسها الأولى، فهي مصدر متحيز.",
+   "links": [
+    [
+     "مقارنتها",
+     "https://iotee.co/en/blog/best-fleet-management-companies-saudi-arabia-2026"
+    ]
+   ],
+   "updatedAt": "2026-11-18"
+  },
+  {
+   "id": "mobily",
+   "name": "Mobily — موبايلي",
+   "kind": "direct",
+   "threat": "high",
+   "tga": "unknown",
+   "isNew": false,
+   "tgaNote": "الصفحة تذكر «تسجيل العميل في منصة وصل» ضمن الخدمة، ولا تذكر هيئة النقل نصًا ولا رقم ترخيص.",
+   "gov": "وصل (تسجيل العميل). تستهدف القطاع الحكومي والنقل العام والتعليم.",
+   "price": "خمس باقات: Essential وPro وPro+ وPro SAT وSME. لا أسعار معلنة. الطلب عبر 901 مع سجل تجاري وشهادة ضريبية.",
+   "scale": "لا أرقام عملاء أو مركبات معلنة.",
+   "strengths": [
+    "باقة SME موجهة للصغار تنافسنا في شريحتنا",
+    "نشر على سحابة موبايلي أو داخل المنشأة وربط API",
+    "اتصال GSM أو قمر صناعي (Pro SAT)",
+    "واجهة عربية وإنجليزية ودعم 24/7"
+   ],
+   "why": "قناة المبيعات عبر عقود الاتصالات الحالية تعطيها وصولًا جاهزًا للأساطيل المتوسطة والكبيرة، وباقة SME تقترب من شريحتنا. غياب أسعار وعملاء معلنين يحدّ من قدرتي على قياس نشاطها الفعلي.",
+   "links": [
+    [
+     "صفحة الخدمة",
+     "https://www.mobily.com.sa/wps/portal/web/business/digital/m2m-and-iot/details/fleet-management"
+    ]
+   ],
+   "updatedAt": "2026-12-01"
+  },
+  {
+   "id": "stc",
+   "name": "stc — الاتصالات السعودية",
+   "kind": "direct",
+   "threat": "med",
+   "tga": "unknown",
+   "isNew": false,
+   "tgaNote": "لم أستطع قراءة صفحة الخدمة (ظهرت صفحة خطأ). لا معلومة عن الاعتماد.",
+   "gov": "غير معروف.",
+   "price": "غير معلن.",
+   "scale": "لا أرقام.",
+   "strengths": [
+    "تعرض «خدمة التحكم بالأسطول» ضمن حلول إنترنت الأشياء للأعمال (من قائمة الموقع فقط)"
+   ],
+   "why": "مشغل كبير بحضور مؤسسي، لكن لم أقرأ تفاصيل منتجه. صنّفته متوسطًا لحين قراءة الصفحة. الـ agent يستطيع إكمالها عند التحديث.",
+   "links": [
+    [
+     "صفحة الخدمة",
+     "https://www.stc.com.sa/en/business/integrate/digital-and-iot/transportation-logistics/fleet-solutions.html"
+    ]
+   ],
+   "updatedAt": "2026-12-01"
+  },
+  {
+   "id": "safee",
+   "name": "Safee — سفي",
+   "kind": "direct",
+   "threat": "med",
+   "tga": "claim",
+   "isNew": false,
+   "tgaNote": "تقول إنها تعمل وفق متطلبات الهيئة وتسجل الحافلات والأساطيل في وصل وتحفظ البيانات على خوادم داخل المملكة (مقال Khaleej Times يناير 2024، دون رقم ترخيص).",
+   "gov": "وصل (ادعاء).",
+   "price": "غير معلن.",
+   "scale": "مقرها دبي. لم تُذكر أسماء عملاء ولا أحجام أساطيل.",
+   "strengths": [
+    "كاميرات ذكاء اصطناعي (كشف التعب والهاتف والتدخين والخروج عن المسار)",
+    "أكثر من 50 نوع تنبيه عبر الإيميل والرسائل وواتساب",
+    "مراقبة حرارة ورطوبة وإدارة مستودعات"
+   ],
+   "why": "قوية في المحتوى والكاميرات وتصل لأسواق الخليج، لكن حضورها السعودي غير موثّق بعملاء. أراقبها أكثر من أخشاها.",
+   "links": [
+    [
+     "مقال Khaleej Times",
+     "https://www.khaleejtimes.com/kt-network/navigating-the-future-safees-telematics-revolution-in-fleets-management?amp=1"
+    ],
+    [
+     "مدونتها",
+     "https://safee.com/future-of-fleet-management-saudi-arabia/"
+    ]
+   ],
+   "updatedAt": "2026-12-01"
+  },
+  {
+   "id": "eagleiot",
+   "name": "Eagle-IoT (Power Orbit)",
+   "kind": "direct",
+   "threat": "low",
+   "tga": "unknown",
+   "isNew": false,
+   "tgaNote": "لا تدّعي وصل. صفحتها تنصح العميل بالتحقق من الموافقات التنظيمية فقط.",
+   "gov": "لم تُذكر.",
+   "price": "غير معلن. عرض تجريبي عند الطلب.",
+   "scale": "لا أرقام ولا عملاء مسمّين.",
+   "strengths": [
+    "أجهزة Teltonika وQueclink وكاميرات Howen",
+    "حلول سلسلة التبريد ومراقبة المولدات والصرافات",
+    "خدمات تركيب ودمج واستشارة"
+   ],
+   "why": "بلا اعتماد ظاهر ولا عملاء مسمّين، فخطورتها منخفضة الآن.",
+   "links": [
+    [
+     "الصفحة",
+     "https://avl-ksa.com/en/integrated-fleet-management-system-in-saudi-arabia/"
+    ]
+   ],
+   "updatedAt": "2026-12-01"
+  }
+ ],
+ "clients": [
+  {
+   "id": "lumi",
+   "name": "لومي للتأجير (Lumi Rental)",
+   "vendor": "none",
+   "fleet": 33250,
+   "sector": "تأجير سيارات",
+   "gov": "",
+   "note": "أسطول 33,250 مركبة بنهاية 2023. Tracking أعدّت له عرضًا مقترحًا بخطة 12 أسبوعًا، ولا دليل على التعاقد. يستخدم أجهزة Teltonika حاليًا.",
+   "link": [
+    "https://lumirental.tracking.me/",
+    "عرض Tracking"
+   ],
+   "updatedAt": "2026-11-18"
+  },
+  {
+   "id": "moktashef",
+   "name": "مجموعة المكتشف للمدارس",
+   "vendor": "tracking",
+   "est": "small",
+   "sector": "نقل مدرسي",
+   "gov": "",
+   "note": "ثلاث مدارس دولية في جدة. دراسة حالة على موقع Tracking. الحجم تقديري من عدد المدارس.",
+   "link": [
+    "https://www.tracking.me",
+    "موقع Tracking"
+   ],
+   "updatedAt": "2026-11-18"
+  },
+  {
+   "id": "key",
+   "name": "كي لتأجير السيارات (Key Rent a Car)",
+   "vendor": "tracking",
+   "est": "large",
+   "sector": "تأجير سيارات",
+   "gov": "",
+   "note": "شهادة من مدير تقنية المعلومات. الحجم غير منشور، وقد اشترت 100 سيارة أودي في دفعة واحدة (يناير 2025). التقدير مبني على شبكة فروعها.",
+   "link": [
+    "https://www.arabnews.pk/node/2585266/corporate-news",
+    "خبر أودي"
+   ],
+   "updatedAt": "2026-11-18"
+  },
+  {
+   "id": "seder",
+   "name": "مجموعة صدر (Seder Group)",
+   "vendor": "tracking",
+   "sector": "غير محدد",
+   "gov": "وصل",
+   "note": "شهادة من المدير التجاري تذكر ربط وصل وتركيبًا يحترم الضمان. قد تكون صدر للمقاولات والتجارة، تأكد.",
+   "link": [
+    "https://www.tracking.me",
+    "موقع Tracking"
+   ],
+   "updatedAt": "2026-11-18"
+  },
+  {
+   "id": "mampco",
+   "name": "مساعد المطيري (MAMPCO)",
+   "vendor": "tracking",
+   "sector": "عمليات وأصول",
+   "gov": "",
+   "note": "شهادة من مشرف العمليات. الحجم غير منشور.",
+   "link": [
+    "https://www.tracking.me",
+    "موقع Tracking"
+   ],
+   "updatedAt": "2026-11-18"
+  },
+  {
+   "id": "wesam",
+   "name": "وسام الخليج",
+   "vendor": "tracking",
+   "sector": "غير محدد",
+   "gov": "",
+   "note": "مذكور كعميل بلا شهادة.",
+   "link": [
+    "https://www.tracking.me",
+    "موقع Tracking"
+   ],
+   "updatedAt": "2026-11-18"
+  },
+  {
+   "id": "jumaih",
+   "name": "انتربرايز الجميح لتأجير السيارات",
+   "vendor": "fleetoo",
+   "sector": "تأجير سيارات",
+   "gov": "",
+   "note": "مدير عمليات التأجير فيها يكتب في مدونة Fleetoo. هذا لا يثبت التعاقد.",
+   "link": [
+    "https://fleetoo.sa/",
+    "موقع Fleetoo"
+   ],
+   "updatedAt": "2026-11-18"
+  },
+  {
+   "id": "rafed",
+   "name": "شركة تطوير للخدمات النقلية (رافد)",
+   "vendor": "none",
+   "fleet": 13000,
+   "sector": "نقل مدرسي",
+   "gov": "وزارة التعليم",
+   "note": "أكثر من 13,000 حافلة ومركبة. شريك وزارة التعليم للنقل المدرسي. حساساتها على نظام AVL ومزوده غير مذكور.",
+   "link": [
+    "https://english.ajel.sa/saudi-arabia/school-transport-fleet-travels-more-than-15-million-km-during-the-first-week-of-the-school-year",
+    "خبر أغسطس 2024"
+   ],
+   "updatedAt": "2026-11-18"
+  },
+  {
+   "id": "hajj",
+   "name": "وزارة الحج والعمرة",
+   "vendor": "afaqy",
+   "est": "large",
+   "sector": "حكومي",
+   "gov": "وزارة الحج والعمرة",
+   "note": "ادعاء من مقارنة منافس (IOTee). لا مصدر مباشر.",
+   "link": [
+    "https://iotee.co/en/blog/best-fleet-management-companies-saudi-arabia-2026",
+    "المقارنة"
+   ],
+   "updatedAt": "2026-11-18"
+  },
+  {
+   "id": "moe",
+   "name": "وزارة التعليم، برنامج حافلات المدارس",
+   "vendor": "afaqy",
+   "est": "large",
+   "sector": "نقل مدرسي حكومي",
+   "gov": "وزارة التعليم",
+   "note": "ادعاء من مقارنة منافس (IOTee). قد يتداخل مع رافد أعلاه.",
+   "link": [
+    "https://iotee.co/en/blog/best-fleet-management-companies-saudi-arabia-2026",
+    "المقارنة"
+   ],
+   "updatedAt": "2026-11-18"
+  },
+  {
+   "id": "petromin",
+   "name": "بترومين (Petromin)",
+   "vendor": "elm",
+   "est": "large",
+   "sector": "سيارات وخدمات",
+   "gov": "",
+   "note": "شراكة معلنة مع علم في أكتوبر 2024 لحلول أساطيل رقمية. الحجم غير منشور.",
+   "link": [
+    "https://saudigazette.com.sa/article/646273/BUSINESS/Strategic-partnership-between-Elm-and-Petromin-to-deliver-innovative-digital-fleet-management-solutions",
+    "الخبر"
+   ],
+   "updatedAt": "2026-11-18"
+  },
+  {
+   "id": "budget",
+   "name": "بدجت السعودية (Budget Saudi)",
+   "vendor": "none",
+   "fleet": 50000,
+   "sector": "تأجير سيارات",
+   "gov": "",
+   "note": "الأسطول تجاوز 50,000 مركبة، وتستهدف 60,000 بنهاية 2025 (أرقام الرئيس التنفيذي، أرقام للشركة). مزود التتبع غير معروف.",
+   "link": [
+    "https://www.argaam.com/en/bf/budget-saudi/article/id/1857081/budget-saudi-ceo-autoworld-contributes-15-of-profits-pricing-remains-balanced",
+    "أرقام"
+   ],
+   "isNew": true,
+   "newNote": "أُضيف 1 ديسمبر 2026",
+   "updatedAt": "2026-12-01"
+  }
+ ],
+ "unverified": [
+  {
+   "n": "رؤيه (rooya.ai)",
+   "d": "ذُكرت كمنصة لتحليل سلوك السائق. لم أتأكد."
+  },
+  {
+   "n": "مسافة (masafh.net)",
+   "d": "ذُكرت كمنصة تتبع وكاميرات. لم أتأكد."
+  },
+  {
+   "n": "تراكينق ماب (trackingmaps.sa)",
+   "d": "عنوان صفحتها «avl-tracking-maps». لم أقرأ محتواها."
+  },
+  {
+   "n": "Maknoon",
+   "d": "رياض، من 2014، واجهة عربية، 50–500 مركبة (ادعاء منافس)."
+  },
+  {
+   "n": "Mowafrit",
+   "d": "جدة، لوجستيات وآخر ميل (ادعاء منافس)."
+  },
+  {
+   "n": "Auto Connect",
+   "d": "الخبر، أساطيل صناعية (ادعاء منافس)."
+  },
+  {
+   "n": "Geotab وSamsara",
+   "d": "دوليتان. أسعارهما أعلى بمرتين إلى ثلاث من المحلية حسب مقارنة ثانوية."
+  },
+  {
+   "n": "Teltonika",
+   "d": "مصنّع أجهزة، لا منافس. تستخدمه شركات كثيرة."
+  },
+  {
+   "n": "الأسطورة الرقمية للأنظمة الحاسب الآلي",
+   "d": "في قائمة ثانوية (trkify 2026) للمعتمدين من الهيئة. لا معلومات أخرى."
+  },
+  {
+   "n": "الركين للاتصالات وتقنية المعلومات",
+   "d": "في القائمة الثانوية نفسها. لا معلومات أخرى."
+  },
+  {
+   "n": "اكسبريس لتقنية المعلومات",
+   "d": "في القائمة الثانوية نفسها. لا معلومات أخرى."
+  },
+  {
+   "n": "تطور العالمية لتقنية المعلومات",
+   "d": "في القائمة الثانوية نفسها (ذُكرت مرتين). لا معلومات أخرى."
+  },
+  {
+   "n": "هدير الآلات للمقاولات",
+   "d": "في القائمة الثانوية نفسها. لا معلومات أخرى."
+  },
+  {
+   "n": "الطريق الآمن لتكنولوجيا المعلومات",
+   "d": "في القائمة الثانوية نفسها. لا معلومات أخرى."
+  },
+  {
+   "n": "أنظمة التتبع لتقنية المعلومات",
+   "d": "في القائمة الثانوية نفسها (شركة شخص واحد). لا معلومات أخرى."
+  }
+ ],
+ "sources": [
+  [
+   "fleetoo.sa",
+   "https://fleetoo.sa/"
+  ],
+  [
+   "tracking.me",
+   "https://www.tracking.me"
+  ],
+  [
+   "Lumi (عرض Tracking)",
+   "https://lumirental.tracking.me/"
+  ],
+  [
+   "Argaam: أسطول لومي 2023",
+   "https://www.argaam.com/en/article/articledetail/id/1716138"
+  ],
+  [
+   "Arab News: Key Car Rental",
+   "https://www.arabnews.pk/node/2585266/corporate-news"
+  ],
+  [
+   "عاجل: قائمة هيئة النقل 2019",
+   "https://ajel.sa/local/xnmhbn"
+  ],
+  [
+   "عاجل: رافد والنقل المدرسي",
+   "https://english.ajel.sa/saudi-arabia/school-transport-fleet-travels-more-than-15-million-km-during-the-first-week-of-the-school-year"
+  ],
+  [
+   "Saudi Gazette: علم وبترومين",
+   "https://saudigazette.com.sa/article/646273/BUSINESS/Strategic-partnership-between-Elm-and-Petromin-to-deliver-innovative-digital-fleet-management-solutions"
+  ],
+  [
+   "Zain KSA",
+   "https://sa.zain.com/en/all-news/zain-ksa-unveils-100-saudi-made-fleet-management-system"
+  ],
+  [
+   "Wialon KSA",
+   "https://wialon.com/en/blog/wialon-data-center-saudi-arabia"
+  ],
+  [
+   "IOTee: مقارنة (مصدر متحيز)",
+   "https://iotee.co/en/blog/best-fleet-management-companies-saudi-arabia-2026"
+  ],
+  [
+   "zard.sa",
+   "https://zard.sa/en/solutions/gps-tracking-for-fleet-management"
+  ],
+  [
+   "BSTA",
+   "https://bsta.sa/en/zard-faq/"
+  ],
+  [
+   "tektronix.sa",
+   "https://tektronix.sa/solutions-telematics.html"
+  ],
+  [
+   "Fleet Plus",
+   "https://kafaratplus.com/en/blogs/No-Why-Fleet-Plus-is-the-Best-Fleet-Management-System-in-Saudi-Arabia-2026-Data/69a340a8ca5cd44b5ebbe340"
+  ],
+  [
+   "Saphyroo",
+   "https://business.ricentral.com/ricentral/article/getnews-2026-2-17-saphyroo-expands-into-saudi-arabia-with-a-rollout-for-fleet-operations-teams"
+  ],
+  [
+   "trkify: شركات التتبع 2026",
+   "https://trkify.com/blog/%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AA%D8%A8%D8%B9-%D8%A7%D9%84%D9%85%D8%B9%D8%AA%D9%85%D8%AF%D8%A9-%D9%85%D9%86-%D9%87%D9%8A%D8%A6%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D9%84-2026/"
+  ],
+  [
+   "تهاوُل تك: قواعد النقل وأين تعيش بيانات الأسطول (3 سبتمبر 2026)",
+   "https://www.tahawultech.com/industry/technology/saudi-arabias-transport-rules-are-reshaping-where-fleet-data-lives/"
+  ],
+  [
+   "trkify: خمس لجان لمخالفات النقل البري (4 سبتمبر 2026، مصدر تسويقي)",
+   "https://trkify.com/blog/tga-5-committees-land-transport-violations-2026/"
+  ],
+  [
+   "Mobily Fleet Management",
+   "https://www.mobily.com.sa/wps/portal/web/business/digital/m2m-and-iot/details/fleet-management"
+  ],
+  [
+   "Khaleej Times: Safee",
+   "https://www.khaleejtimes.com/kt-network/navigating-the-future-safees-telematics-revolution-in-fleets-management?amp=1"
+  ],
+  [
+   "Argaam: بدجت السعودية",
+   "https://www.argaam.com/en/bf/budget-saudi/article/id/1857081/budget-saudi-ceo-autoworld-contributes-15-of-profits-pricing-remains-balanced"
+  ],
+  [
+   "Eagle-IoT",
+   "https://avl-ksa.com/en/integrated-fleet-management-system-in-saudi-arabia/"
+  ]
+ ],
+ "news": [
+  {
+   "id": "n-wialon-2026-08",
+   "date": "2026-08-06",
+   "title": "Wialon يطلق استضافة داخل السعودية مع إرسال وصل مدمج",
+   "summary": "أكثر من 40 مزودًا محليًا يستخدمونه لأكثر من 100,000 مركبة. يخفض عقبة الدخول للمنافسين الجدد.",
+   "impact": "high",
+   "url": "https://www.tahawultech.com/industry/technology/saudi-arabias-transport-rules-are-reshaping-where-fleet-data-lives/"
+  },
+  {
+   "id": "n-tga-committees-2026-09",
+   "date": "2026-09-04",
+   "title": "الهيئة تشكّل خمس لجان لمخالفات النقل البري",
+   "summary": "لثلاث سنوات، وتشمل التاكسي والتوصيل والنقل البري. المخالفات المذكورة تشمل عدم تركيب جهاز تتبع معتمد أو ربطه بوصل. المصدر مزوّد تتبع، ولم أجد بيانًا رسميًا للغرامات.",
+   "impact": "med",
+   "url": "https://trkify.com/blog/tga-5-committees-land-transport-violations-2026/"
+  },
+  {
+   "id": "n-wasl-rules-2026-09",
+   "date": "2026-09-03",
+   "title": "الربط بوصل واستضافة بيانات التتبع داخل المملكة إلزاميان",
+   "summary": "عدم إرسال البيانات يوقف وثائق الشحن (بيان) ويعطّل إصدار أو تجديد كرت التشغيل، مع غرامات وحجز مركبات حسب المقال.",
+   "impact": "high",
+   "url": "https://www.tahawultech.com/industry/technology/saudi-arabias-transport-rules-are-reshaping-where-fleet-data-lives/"
+  }
+ ],
+ "changelog": [
+  {
+   "id": "2026-12-01-initial",
+   "date": "2026-12-01",
+   "by": "claude (يدوي)",
+   "mode": "manual",
+   "snapshot": null,
+   "summary": "أول تحديث موسّع: 4 منافسين جدد، عميل جديد، 3 أخبار، وتحديث وايالون وزين.",
+   "changes": [
+    {
+     "op": "add",
+     "collection": "competitors",
+     "id": "mobily",
+     "reason": "صفحة الخدمة تذكر تسجيل وصل وخمس باقات منها SME"
+    },
+    {
+     "op": "add",
+     "collection": "competitors",
+     "id": "stc",
+     "reason": "خدمة أسطول ضمن إنترنت الأشياء (الصفحة لم تُقرأ)"
+    },
+    {
+     "op": "add",
+     "collection": "competitors",
+     "id": "safee",
+     "reason": "مقال Khaleej Times يذكر وصل وخوادم محلية"
+    },
+    {
+     "op": "add",
+     "collection": "competitors",
+     "id": "eagleiot",
+     "reason": "منصة تتبع من Power Orbit"
+    },
+    {
+     "op": "update",
+     "collection": "competitors",
+     "id": "wialon",
+     "fields": [
+      "scale",
+      "strengths",
+      "links"
+     ],
+     "reason": "أرقام وبيانات إعلان أغسطس 2026"
+    },
+    {
+     "op": "update",
+     "collection": "competitors",
+     "id": "zain",
+     "fields": [
+      "scale"
+     ],
+     "reason": "تأكيد تاريخ الإعلان"
+    },
+    {
+     "op": "add",
+     "collection": "clients",
+     "id": "budget",
+     "reason": "أسطول أكثر من 50,000 مركبة"
+    },
+    {
+     "op": "add",
+     "collection": "unverified",
+     "id": "7 شركات",
+     "reason": "أسماء معتمدين في قائمة ثانوية 2026"
+    }
+   ]
+  }
+ ]
+}

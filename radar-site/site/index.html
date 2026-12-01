@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رادار التليماتكس</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap">
+<style>
+/* Layout: header with update button, sticky tabs (المنافسون / العملاء / التحديثات), threat-sorted competitor cards, size-sorted client table. */
+:root{
+  --bg:#f1f4f6; --surface:#ffffff; --fg:#13202a; --muted:#566574; --line:#d5dde3;
+  --accent:#0b6e8a; --accent-soft:#dcedf2; --on-accent:#ffffff;
+  --ok:#17794a; --ok-soft:#dff2e7; --warn:#935500; --warn-soft:#fbeccb; --bad:#a63232; --bad-soft:#f8dede;
+  --new:#7a3fb0; --new-soft:#ece0f7;
+  --f-display:"Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;
+  --f-body:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1a22; --surface:#15242e; --fg:#e6edf2; --muted:#9aabb8; --line:#2a3d4a;
+  --accent:#5cc0dc; --accent-soft:#143646; --on-accent:#0e1a22;
+  --ok:#5fd19a; --ok-soft:#133a2a; --warn:#f0b957; --warn-soft:#3b2d10; --bad:#f08a8a; --bad-soft:#3d1c1c;
+  --new:#c9a0f0; --new-soft:#3a2552; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1a22; --surface:#15242e; --fg:#e6edf2; --muted:#9aabb8; --line:#2a3d4a;
+  --accent:#5cc0dc; --accent-soft:#143646; --on-accent:#0e1a22;
+  --ok:#5fd19a; --ok-soft:#133a2a; --warn:#f0b957; --warn-soft:#3b2d10; --bad:#f08a8a; --bad-soft:#3d1c1c;
+  --new:#c9a0f0; --new-soft:#3a2552; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.7 var(--f-body);direction:rtl;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:clamp(1.7rem,4.5vw,2.5rem);font-weight:700}
+h2{font-size:1.3rem;font-weight:600}
+h3{font-size:1.08rem;font-weight:600}
+p{margin:0}
+a{color:var(--accent)}
+.muted{color:var(--muted)}
+header.top{padding:30px 0 14px;display:grid;gap:12px}
+.toprow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.lead{max-width:64ch;color:var(--muted)}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 16px;display:grid}
+.stat b{font:600 1.45rem var(--f-display);font-variant-numeric:tabular-nums;color:var(--accent);line-height:1.2}
+.stat span{font-size:.82rem;color:var(--muted)}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 0;flex-wrap:wrap}
+nav.tabs a{padding:7px 20px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:500}
+nav.tabs a[aria-current="page"]{background:var(--accent);color:var(--on-accent)}
+nav.tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{padding:20px 0 48px;display:grid;gap:16px}
+.bar{display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.group{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.group>label,.group>.gl{font-size:.8rem;color:var(--muted);min-width:64px}
+.chip{font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:3px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:.92rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;min-width:0;max-width:100%}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:12px;align-content:start;min-width:0}
+.card.high{border-top:3px solid var(--bad)} .card.med{border-top:3px solid var(--warn)} .card.low{border-top:3px solid var(--ok)}
+.badge-new{position:absolute;top:10px;left:10px;background:var(--new-soft);color:var(--new);font:600 .74rem var(--f-display);letter-spacing:.04em;padding:1px 10px;border-radius:4px}
+.head{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.head h3{margin-inline-end:6px}
+.pill{display:inline-block;font-size:.76rem;font-weight:500;padding:1px 10px;border-radius:99px;white-space:nowrap}
+.p-ok{background:var(--ok-soft);color:var(--ok)} .p-warn{background:var(--warn-soft);color:var(--warn)}
+.p-bad{background:var(--bad-soft);color:var(--bad)} .p-info{background:var(--accent-soft);color:var(--accent)} .p-new{background:var(--new-soft);color:var(--new)}
+.sec{display:grid;gap:3px}
+.sec .k{font-size:.76rem;color:var(--muted);font-weight:500}
+.sec ul{margin:0;padding-inline-start:18px;display:grid;gap:2px;font-size:.92rem}
+.sec p,.sec div.v{font-size:.92rem}
+.why{background:var(--bg);border-radius:6px;padding:8px 12px;font-size:.92rem}
+.links{display:flex;gap:10px;flex-wrap:wrap;font-size:.82rem}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:780px;font-size:.9rem}
+th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.78rem;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td .nm{font-weight:600;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.num{font-variant-numeric:tabular-nums}
+.note{border-inline-start:3px solid var(--warn);background:var(--warn-soft);padding:9px 14px;border-radius:4px;font-size:.9rem}
+.formgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.formgrid label{display:grid;gap:3px;font-size:.8rem;color:var(--muted)}
+.btn{font:inherit;font-weight:600;border:0;border-radius:6px;padding:8px 18px;background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--bad);border:1px solid var(--line);padding:2px 10px;font-weight:500;font-size:.78rem}
+.btn.sec2{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+.src{columns:2 300px;column-gap:28px;font-size:.84rem;padding-inline-start:18px;margin:0}
+.src li{break-inside:avoid;margin-bottom:3px;overflow-wrap:anywhere}
+.mini{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.mini .card{padding:12px;gap:6px}
+.log{display:grid;gap:12px}
+.log .card{gap:8px}
+.log ul{margin:0;padding-inline-start:18px;font-size:.9rem;display:grid;gap:2px}
+.panelbox{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px;z-index:50}
+.panelbox[hidden]{display:none}
+.modal{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;max-width:460px;width:100%;display:grid;gap:12px}
+footer{padding:20px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem;display:grid;gap:6px}
+@media (prefers-reduced-motion:no-preference){.chip,nav.tabs a{transition:background .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="toprow">
+    <h1>رادار التليماتكس</h1>
+    <div class="group">
+      <button type="button" class="btn" id="upd-btn" hidden>حدّث البيانات</button>
+    </div>
+  </div>
+  <p class="lead">من ينافسنا في تتبع المركبات وإدارة الأساطيل في السعودية، ومن العملاء الذين نستهدفهم ومع أي شركة يعملون الآن. <span id="updated"></span></p>
+  <div class="stats" id="stats"></div>
+</header>
+
+<nav class="tabs" aria-label="الأقسام">
+  <a href="#competitors" id="tab-competitors">المنافسون</a>
+  <a href="#clients" id="tab-clients">العملاء</a>
+  <a href="#updates" id="tab-updates">التحديثات</a>
+</nav>
+
+<section class="panel" id="p-competitors" hidden>
+  <div class="note"><b>اعتماد هيئة النقل شرط أساسي.</b> لا توجد قائمة رسمية كاملة أستطيع قراءتها آليًا. ما يظهر «في قائمة الهيئة» مأخوذ من نشرة صحفية قديمة (2019)، و«قائمة ثانوية 2026» من موقع مزوّد تتبع، وغيره ادعاء من الشركة. تحقق من <a href="https://www.tga.gov.sa/LicensedCompanies/LicensedCompany/7" target="_blank" rel="noopener">قائمة الهيئة الرسمية</a> قبل أي قرار.</div>
+  <div class="bar">
+    <div class="group"><span class="gl">النوع</span><span id="f-kind"></span></div>
+    <div class="group"><span class="gl">الخطورة</span><span id="f-threat"></span></div>
+    <div class="group"><span class="gl">هيئة النقل</span><span id="f-tga"></span></div>
+    <div class="group"><span class="gl">أخرى</span><button type="button" class="chip" id="f-new" aria-pressed="false">جديد فقط</button></div>
+  </div>
+  <div class="grid" id="comp-grid"></div>
+  <h2>أسماء ذُكرت ولم أتحقق منها</h2>
+  <p class="muted">أسماء ظهرت من مصدر واحد أو لم أستطع فتح موقعها. لا تُحسب في العدّاد حتى نتأكد.</p>
+  <div class="mini" id="unverified"></div>
+</section>
+
+<section class="panel" id="p-clients" hidden>
+  <div class="note">فئات الأسطول: <b>صغير</b> أقل من 50 مركبة، <b>متوسط</b> من 50 إلى 499، <b>كبير</b> 500 فأكثر. الرقم الحقيقي يظهر حين ينشره العميل، وغيره «تقديري» أو «غير محدد». الصغار أولًا لأنهم الأسهل في التحويل.</div>
+  <div class="bar">
+    <div class="group"><span class="gl">الأسطول</span><span id="c-size"></span></div>
+    <div class="group"><span class="gl">يعمل مع</span><select id="c-vendor" aria-label="تصفية حسب الشركة"></select>
+      <button type="button" class="chip" id="c-new" aria-pressed="false">جديد فقط</button>
+      <input type="search" id="c-q" placeholder="بحث بالاسم" aria-label="بحث بالاسم"></div>
+  </div>
+  <div class="tablebox"><table>
+    <thead><tr><th>العميل</th><th>يعمل مع</th><th>الأسطول</th><th>القطاع</th><th>جهة حكومية</th><th>ملاحظة ودليل</th></tr></thead>
+    <tbody id="c-body"></tbody>
+  </table></div>
+  <div class="empty" id="c-empty" hidden>لا عملاء بهذه التصفية.</div>
+
+  <h2>أضف عميلًا</h2>
+  <form class="card" id="addform" autocomplete="off">
+    <div class="formgrid">
+      <label for="a-name">اسم العميل<input id="a-name" required maxlength="120"></label>
+      <label for="a-vendor">يعمل مع<select id="a-vendor"></select></label>
+      <label for="a-fleet">عدد المركبات (اتركه فارغًا إن لم يُعرف)<input id="a-fleet" type="number" min="1" inputmode="numeric"></label>
+      <label for="a-sector">القطاع<input id="a-sector" maxlength="80"></label>
+      <label for="a-gov">جهة حكومية مرتبطة<input id="a-gov" maxlength="80"></label>
+      <label for="a-note">ملاحظة<input id="a-note" maxlength="300"></label>
+    </div>
+    <div class="group"><label><input type="checkbox" id="a-new"> علّمه «جديد»</label>
+      <button class="btn" type="submit" id="a-btn">أضف</button><span class="muted" id="a-msg"></span></div>
+    <p class="muted" id="a-where"></p>
+  </form>
+
+  <h2>صفحات فيها شعارات لم أقدر أقرأها</h2>
+  <p class="muted">افتح القسم، اقرأ الأسماء، وأضفها من النموذج أعلاه.</p>
+  <div class="mini">
+    <div class="card"><h3>Fleetoo</h3><p class="muted">قسم «عملاؤنا» في الصفحة الرئيسية</p><a href="https://fleetoo.sa/" target="_blank" rel="noopener">fleetoo.sa</a></div>
+    <div class="card"><h3>Tracking</h3><p class="muted">قسم «Trusted by Fleets» (شعارات بلا نص بديل)</p><a href="https://www.tracking.me" target="_blank" rel="noopener">tracking.me</a></div>
+    <div class="card"><h3>Tawasol Riyadh</h3><p class="muted">لم أتمكن من فتح الموقع</p><a href="http://www.tawasolmap.com/" target="_blank" rel="noopener">tawasolmap.com</a></div>
+    <div class="card"><h3>TrackingMaps</h3><p class="muted">لم أتمكن من فتح الموقع</p><a href="https://trackingmaps.sa/" target="_blank" rel="noopener">trackingmaps.sa</a></div>
+  </div>
+</section>
+
+<section class="panel" id="p-updates" hidden>
+  <h2>أخبار وقرارات</h2>
+  <div class="log" id="news"></div>
+  <h2>سجل التحديثات</h2>
+  <p class="muted">كل تحديث يحفظ نسخة كاملة من البيانات القديمة قبل التعديل. لا يُحذف شيء.</p>
+  <div class="log" id="changelog"></div>
+  <h2>المصادر</h2>
+  <ol class="src" id="src"></ol>
+</section>
+
+<footer>
+  <span>الأرقام المعلنة من الشركات مأخوذة كما نشرتها دون تدقيق مستقل. التحديث الآلي يعتمد على بحث الويب، ويُراجَع قبل الاعتماد.</span>
+</footer>
+</div>
+
+<div class="panelbox" id="modal" hidden>
+  <div class="modal" role="dialog" aria-labelledby="m-title">
+    <h2 id="m-title">تحديث البيانات</h2>
+    <p class="muted">يشغّل الـ agent ويبحث في الويب ثم يقترح تعديلات. يستغرق عدة دقائق ويستهلك رصيد الـ API.</p>
+    <label class="muted" for="m-key">مفتاح التشغيل (يُحفظ في متصفحك فقط)</label>
+    <input id="m-key" type="password" autocomplete="off">
+    <div class="group"><button type="button" class="btn" id="m-go">ابدأ التحديث</button><button type="button" class="btn sec2" id="m-close">إغلاق</button></div>
+    <p id="m-msg" role="status"></p>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+var CFG=window.RADAR_CONFIG||{};
+var DATA=null;
+var COMP=[],CLIENTS=[];
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function safeUrl(u){return /^https?:\/\//i.test(String(u||""))?u:"#"}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+
+var KIND={direct:"منافس مباشر",partial:"منافس جزئي",supplier:"مورد منصة"};
+var THREAT={high:"خطورة عالية",med:"خطورة متوسطة",low:"خطورة منخفضة"};
+var TGA={listed:["p-ok","في قائمة الهيئة (2019)"],listed2:["p-warn","في قائمة ثانوية 2026"],claim:["p-warn","تدّعي الاعتماد"],unknown:["p-bad","غير مؤكد"],operator:["p-info","مشغلة وصل"]};
+var SIZE_AR={small:"صغير",medium:"متوسط",large:"كبير",unknown:"غير محدد"};
+var SIZE_ORDER={small:0,medium:1,large:2,unknown:3};
+var THREAT_ORDER={high:0,med:1,low:2};
+
+function compName(id){if(id==="none")return "عميل عادي";var c=COMP.filter(function(x){return x.id===id})[0];return c?c.name.split(" — ")[0].split(" (")[0]:id}
+function sizeOf(c){
+  if(typeof c.fleet==="number"&&c.fleet>0)return {cat:c.fleet<50?"small":c.fleet<500?"medium":"large",est:false,n:c.fleet};
+  if(c.est&&SIZE_AR[c.est])return {cat:c.est,est:true,n:null};
+  return {cat:"unknown",est:false,n:null};
+}
+function isEdited(x){return DATA&&x.updatedAt&&x.updatedAt===DATA.meta.updated&&DATA.changelog&&DATA.changelog.length>1}
+
+/* ---------- المنافسون ---------- */
+var fc={kind:"all",threat:"all",tga:"all",isNew:false};
+function chips(host,key,opts){
+  var h=$(host);h.innerHTML="";
+  opts.forEach(function(o){
+    var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=o[1];
+    b.setAttribute("aria-pressed",String(fc[key]===o[0]));
+    b.addEventListener("click",function(){fc[key]=o[0];chips(host,key,opts);renderComp()});
+    h.appendChild(b);
+  });
+}
+function renderComp(){
+  var list=COMP.filter(function(c){
+    if(fc.kind!=="all"&&c.kind!==fc.kind)return false;
+    if(fc.threat!=="all"&&c.threat!==fc.threat)return false;
+    if(fc.tga==="ok"&&["listed","listed2","operator"].indexOf(c.tga)<0)return false;
+    if(fc.tga==="no"&&["unknown","claim"].indexOf(c.tga)<0)return false;
+    if(fc.isNew&&!c.isNew)return false;
+    return true;
+  }).sort(function(a,b){return THREAT_ORDER[a.threat]-THREAT_ORDER[b.threat]});
+  var g=$("comp-grid");
+  if(!list.length){g.innerHTML='<div class="empty">لا منافسين بهذه التصفية.</div>';return}
+  g.innerHTML=list.map(function(c){
+    var t=TGA[c.tga]||TGA.unknown;
+    var cl=CLIENTS.filter(function(x){return x.vendor===c.id}).map(function(x){return esc(x.name)});
+    return '<article class="card '+esc(c.threat)+'">'+(c.isNew?'<span class="badge-new" title="'+esc(c.newNote||"")+'">جديد</span>':'')+
+      '<div class="head"><h3>'+esc(c.name)+'</h3><span class="pill p-info">'+esc(KIND[c.kind]||"")+'</span><span class="pill '+(c.threat==="high"?"p-bad":c.threat==="med"?"p-warn":"p-ok")+'">'+esc(THREAT[c.threat]||"")+'</span>'+(isEdited(c)?'<span class="pill p-new">محدّث</span>':'')+'</div>'+
+      (c.isNew&&c.newNote?'<div class="sec"><span class="k">ما الجديد</span><p>'+esc(c.newNote)+'</p></div>':'')+
+      '<div class="sec"><span class="k">يتميز في</span><ul>'+(c.strengths||[]).map(function(s){return '<li>'+esc(s)+'</li>'}).join("")+'</ul></div>'+
+      '<div class="why"><b>لماذا هو تهديد أو لا:</b> '+esc(c.why)+'</div>'+
+      '<div class="sec"><span class="k">اعتماد هيئة النقل</span><div class="v"><span class="pill '+t[0]+'">'+t[1]+'</span> '+esc(c.tgaNote)+'</div></div>'+
+      '<div class="sec"><span class="k">الربط الحكومي</span><p>'+esc(c.gov)+'</p></div>'+
+      '<div class="sec"><span class="k">الأسعار والعروض</span><p>'+esc(c.price)+'</p></div>'+
+      '<div class="sec"><span class="k">الحجم والانتشار</span><p>'+esc(c.scale)+'</p></div>'+
+      (cl.length?'<div class="sec"><span class="k">عملاء معروفون</span><p>'+cl.join("، ")+'</p></div>':'')+
+      '<div class="links">'+(c.links||[]).map(function(l){return '<a href="'+esc(safeUrl(l[1]))+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>'}).join("")+'</div></article>';
+  }).join("");
+}
+
+/* ---------- حفظ عملائك: claude.ai db إن وُجد، وإلا localStorage ---------- */
+var store={mode:"local",db:null,rows:[],
+  load:function(){var r=[];try{r=JSON.parse(lsGet("radar.clients")||"[]")}catch(e){}this.rows=Array.isArray(r)?r:[]},
+  save:function(){lsSet("radar.clients",JSON.stringify(this.rows))},
+  add:function(o){
+    var self=this;
+    if(this.mode==="db"){return this.db.collection("clients").add(o)}
+    o.id="u"+Date.now();this.rows.unshift(o);this.save();return Promise.resolve();
+  },
+  del:function(id){
+    if(this.mode==="db"){return this.db.collection("clients").doc(id).delete()}
+    this.rows=this.rows.filter(function(r){return r.id!==id});this.save();return Promise.resolve();
+  }};
+var cs={size:"all",vendor:"all",isNew:false,q:""};
+function allClients(){
+  var base=CLIENTS.map(function(c){return Object.assign({},c,{mine:false})});
+  var mine=store.rows.map(function(r){
+    var f=Number(r.fleet);
+    return {id:r.id,name:r.name,vendor:r.vendor||"none",fleet:f>0?f:undefined,sector:r.sector||"غير محدد",gov:r.gov||"",note:r.note||"",isNew:!!r.isNew,mine:true};
+  });
+  return mine.concat(base);
+}
+function sizeChips(){
+  var h=$("c-size");h.innerHTML="";
+  [["all","الكل"],["small","صغير"],["medium","متوسط"],["large","كبير"],["unknown","غير محدد"]].forEach(function(o){
+    var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=o[1];
+    b.setAttribute("aria-pressed",String(cs.size===o[0]));
+    b.addEventListener("click",function(){cs.size=o[0];sizeChips();renderClients()});
+    h.appendChild(b);
+  });
+}
+function renderClients(){
+  var rows=allClients().filter(function(c){
+    var s=sizeOf(c);
+    if(cs.size!=="all"&&s.cat!==cs.size)return false;
+    if(cs.vendor!=="all"&&c.vendor!==cs.vendor)return false;
+    if(cs.isNew&&!c.isNew)return false;
+    if(cs.q&&(c.name||"").toLowerCase().indexOf(cs.q.toLowerCase())<0)return false;
+    return true;
+  }).sort(function(a,b){
+    var sa=sizeOf(a),sb=sizeOf(b);
+    if(SIZE_ORDER[sa.cat]!==SIZE_ORDER[sb.cat])return SIZE_ORDER[sa.cat]-SIZE_ORDER[sb.cat];
+    return (sa.n||0)-(sb.n||0);
+  });
+  $("c-empty").hidden=rows.length>0;
+  $("c-body").innerHTML=rows.map(function(c){
+    var s=sizeOf(c);
+    var sizeTxt=s.n?('<b class="num">'+s.n.toLocaleString("en-US")+'</b> مركبة'):(s.est?'تقديري':'—');
+    var cat='<span class="pill '+(s.cat==="small"?"p-ok":s.cat==="medium"?"p-info":s.cat==="large"?"p-warn":"p-bad")+'">'+SIZE_AR[s.cat]+'</span>';
+    var v=c.vendor==="none"?'<span class="pill p-ok">عميل عادي</span>':'<span class="pill p-info">'+esc(compName(c.vendor))+'</span>';
+    var del=c.mine?'<button type="button" class="btn ghost" data-del="'+esc(c.id)+'">حذف</button>':'';
+    return '<tr><td><div class="nm">'+esc(c.name)+(c.isNew?'<span class="pill p-new">جديد</span>':'')+(isEdited(c)?'<span class="pill p-new">محدّث</span>':'')+(c.mine?'<span class="pill p-info">أضفته أنت</span>':'')+'</div></td>'+
+      '<td>'+v+'</td><td>'+cat+'<div class="muted">'+sizeTxt+'</div></td><td>'+esc(c.sector||"")+'</td><td>'+esc(c.gov||"—")+'</td>'+
+      '<td>'+esc(c.note||"")+(c.link?' <a href="'+esc(safeUrl(c.link[0]))+'" target="_blank" rel="noopener">'+esc(c.link[1])+'</a>':'')+' '+del+'</td></tr>';
+  }).join("");
+  renderStats();
+}
+function renderStats(){
+  var all=allClients();
+  var smallN=all.filter(function(c){return sizeOf(c).cat==="small"}).length;
+  var newN=COMP.filter(function(c){return c.isNew}).length+all.filter(function(c){return c.isNew}).length;
+  $("stats").innerHTML=
+    '<div class="stat"><b>'+COMP.length+'</b><span>منافسون</span></div>'+
+    '<div class="stat"><b>'+COMP.filter(function(c){return c.threat==="high"}).length+'</b><span>خطورة عالية</span></div>'+
+    '<div class="stat"><b>'+all.length+'</b><span>عملاء</span></div>'+
+    '<div class="stat"><b>'+smallN+'</b><span>عملاء صغار</span></div>'+
+    '<div class="stat"><b>'+newN+'</b><span>جدد</span></div>';
+}
+
+/* ---------- التحديثات ---------- */
+var IMP={high:["p-bad","أثر عالٍ"],med:["p-warn","أثر متوسط"],low:["p-ok","أثر منخفض"]};
+function renderUpdates(){
+  $("news").innerHTML=(DATA.news||[]).slice().sort(function(a,b){return a.date<b.date?1:-1}).map(function(n){
+    var i=IMP[n.impact]||IMP.low;
+    return '<div class="card"><div class="head"><h3>'+esc(n.title)+'</h3><span class="pill '+i[0]+'">'+i[1]+'</span></div><p class="muted">'+esc(n.date)+'</p><p>'+esc(n.summary)+'</p>'+(n.url?'<div class="links"><a href="'+esc(safeUrl(n.url))+'" target="_blank" rel="noopener">المصدر</a></div>':'')+'</div>';
+  }).join("")||'<div class="empty">لا أخبار.</div>';
+  $("changelog").innerHTML=(DATA.changelog||[]).slice().reverse().map(function(e){
+    var ch=(e.changes||[]).map(function(c){
+      return '<li>'+(c.op==="add"?"إضافة":"تعديل")+' · '+esc(c.collection)+' · <b>'+esc(c.id)+'</b>'+(c.fields&&c.fields.length?' ('+esc(c.fields.join("، "))+')':'')+(c.reason?' — '+esc(c.reason):'')+'</li>';
+    }).join("");
+    var snap=e.snapshot?'<a href="'+esc(safeUrl(e.snapshot))+'">النسخة القديمة قبل هذا التحديث</a>':'';
+    return '<div class="card"><div class="head"><h3>'+esc(e.date)+'</h3><span class="pill p-info">'+esc(e.by||"")+'</span></div><p>'+esc(e.summary||"")+'</p><ul>'+ch+'</ul>'+(snap?'<div class="links">'+snap+'</div>':'')+'</div>';
+  }).join("");
+  $("src").innerHTML=(DATA.sources||[]).map(function(s){return '<li><a href="'+esc(safeUrl(s[1]))+'" target="_blank" rel="noopener">'+esc(s[0])+'</a></li>'}).join("");
+}
+
+/* ---------- التبويبات ---------- */
+function route(){
+  var h=(location.hash||"#competitors").replace("#","");
+  if(["clients","updates"].indexOf(h)<0)h="competitors";
+  ["competitors","clients","updates"].forEach(function(k){
+    $("p-"+k).hidden=h!==k;
+    $("tab-"+k).setAttribute("aria-current",h===k?"page":"false");
+  });
+}
+
+/* ---------- تطبيق البيانات ---------- */
+function applyData(d){
+  DATA=d;COMP=d.competitors||[];CLIENTS=d.clients||[];
+  $("updated").textContent="آخر تحديث "+(d.meta&&d.meta.updated||"");
+  var opts='<option value="all">الكل</option><option value="none">عميل عادي (لا شركة)</option>';
+  var form='<option value="none">عميل عادي (لا شركة)</option>';
+  COMP.forEach(function(c){var o='<option value="'+esc(c.id)+'">'+esc(compName(c.id))+'</option>';opts+=o;form+=o});
+  var cur=cs.vendor;$("c-vendor").innerHTML=opts;$("c-vendor").value=cur;$("a-vendor").innerHTML=form;
+  $("unverified").innerHTML=(d.unverified||[]).map(function(u){return '<div class="card"><h3>'+esc(u.n)+'</h3><p class="muted">'+esc(u.d)+'</p></div>'}).join("");
+  renderComp();renderClients();renderUpdates();
+}
+function loadData(){
+  if(window.__DATA__)return Promise.resolve(window.__DATA__);
+  return fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()});
+}
+
+/* ---------- تهيئة ---------- */
+chips("f-kind","kind",[["all","الكل"],["direct","مباشر"],["partial","جزئي"],["supplier","مورد"]]);
+chips("f-threat","threat",[["all","الكل"],["high","عالية"],["med","متوسطة"],["low","منخفضة"]]);
+chips("f-tga","tga",[["all","الكل"],["ok","في قائمة أو مشغلة"],["no","غير مؤكد"]]);
+$("f-new").addEventListener("click",function(){fc.isNew=!fc.isNew;this.setAttribute("aria-pressed",String(fc.isNew));renderComp()});
+sizeChips();
+$("c-vendor").addEventListener("change",function(){cs.vendor=this.value;renderClients()});
+$("c-new").addEventListener("click",function(){cs.isNew=!cs.isNew;this.setAttribute("aria-pressed",String(cs.isNew));renderClients()});
+$("c-q").addEventListener("input",function(){cs.q=this.value.trim();renderClients()});
+window.addEventListener("hashchange",route);
+route();
+
+store.load();
+$("a-where").textContent="الإضافات تُحفظ في هذا المتصفح فقط.";
+if(window.claude&&window.claude.use){
+  window.claude.use("db").then(function(db){
+    if(!db)return;
+    store.mode="db";store.db=db;store.rows=[];$("a-where").textContent="الإضافات تُحفظ في حسابك على claude.ai.";
+    var timer=setTimeout(function(){$("a-msg").textContent="تعذر الوصول لقائمتك المحفوظة الآن."},10000);
+    db.collection("clients").orderBy("addedAt","desc").limit(500).onSnapshot(function(snap){
+      clearTimeout(timer);
+      store.rows=snap.docs.map(function(d){var o=d.data()||{};o.id=d.id;return o});
+      if(DATA)renderClients();
+    },function(){clearTimeout(timer);$("a-msg").textContent="تعذر قراءة قائمتك المحفوظة."});
+  }).catch(function(){});
+}
+$("c-body").addEventListener("click",function(e){
+  var id=e.target&&e.target.getAttribute&&e.target.getAttribute("data-del");
+  if(!id)return;
+  store.del(id).then(function(){renderClients()}).catch(function(){$("a-msg").textContent="تعذر الحذف."});
+});
+$("addform").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("a-name").value.trim();if(!name)return;
+  var f=parseInt($("a-fleet").value,10);
+  var data={name:name,vendor:$("a-vendor").value,fleet:f>0?f:null,sector:$("a-sector").value.trim(),gov:$("a-gov").value.trim(),note:$("a-note").value.trim(),isNew:$("a-new").checked,addedAt:Date.now()};
+  $("a-btn").disabled=true;
+  store.add(data).then(function(){
+    $("addform").reset();$("a-msg").textContent="تمت الإضافة.";renderClients();
+  }).catch(function(err){
+    $("a-msg").textContent=(err&&err.code==="invalid_argument")?"لا تملك صلاحية الإضافة في هذه الصفحة.":"تعذر الحفظ. حاول مرة ثانية.";
+  }).then(function(){$("a-btn").disabled=false});
+});
+
+loadData().then(applyData).catch(function(err){
+  $("comp-grid").innerHTML='<div class="empty">تعذر تحميل data.json. افتح الصفحة عبر خادم (وليس كملف مباشر). '+esc(err.message)+'</div>';
+});
+
+/* ---------- زر التحديث ---------- */
+var busy=false,pollT=null;
+function mmsg(t,bad){var m=$("m-msg");m.textContent=t;m.style.color=bad?"var(--bad)":"var(--fg)"}
+if(CFG.WORKER_URL){
+  $("upd-btn").hidden=false;
+  $("upd-btn").addEventListener("click",function(){
+    $("m-key").value=lsGet("radar.key")||"";mmsg("");$("modal").hidden=false;$("m-key").focus();
+  });
+  $("m-close").addEventListener("click",function(){$("modal").hidden=true;if(pollT){clearTimeout(pollT);pollT=null}busy=false;$("m-go").disabled=false});
+  $("m-go").addEventListener("click",function(){
+    if(busy)return;
+    var key=$("m-key").value.trim();if(!key){mmsg("أدخل مفتاح التشغيل.",true);return}
+    lsSet("radar.key",key);busy=true;$("m-go").disabled=true;mmsg("جارٍ الإرسال...");
+    fetch(CFG.WORKER_URL.replace(/\/$/,"")+"/trigger",{method:"POST",headers:{"X-Radar-Key":key}})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+      .then(function(x){
+        if(!x.ok){mmsg(x.j.error||"فشل الطلب.",true);busy=false;$("m-go").disabled=false;return}
+        mmsg("بدأ التحديث. سأتحقق من الحالة كل 20 ثانية...");
+        poll(key,0);
+      }).catch(function(){mmsg("تعذر الوصول للـ Worker.",true);busy=false;$("m-go").disabled=false});
+  });
+}
+function poll(key,n){
+  pollT=setTimeout(function(){
+    fetch(CFG.WORKER_URL.replace(/\/$/,"")+"/status",{headers:{"X-Radar-Key":key}}).then(function(r){return r.json()}).then(function(j){
+      if(j.status==="completed"){
+        busy=false;$("m-go").disabled=false;
+        if(j.conclusion==="success"){mmsg("انتهى. إن كان الوضع «طلب دمج» فافتح Pull Requests في GitHub وراجع التعديلات ثم ادمجها، وبعدها يظهر التحديث في الموقع خلال دقائق."+(CFG.REPO_URL?"":""))}
+        else mmsg("انتهى بحالة: "+(j.conclusion||"غير معروفة")+". راجع صفحة Actions.",true);
+      }else if(n>45){mmsg("طال الانتظار. راجع صفحة Actions في GitHub.",true);busy=false;$("m-go").disabled=false}
+      else{mmsg("الحالة: "+(j.status||"…")+" (تحقق "+(n+1)+")");poll(key,n+1)}
+    }).catch(function(){mmsg("تعذر قراءة الحالة.",true);busy=false;$("m-go").disabled=false});
+  },20000);
+}
+})();
+</script>
+</body>
+</html>
