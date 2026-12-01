@@ -270,7 +270,7 @@ en:{
  title:"Telematics Radar",lead:"Who competes with us in vehicle tracking and fleet management in Saudi Arabia, and which clients we target and who they use today.",
  updated:"Last updated",updBtn:"Update data",sections:"Sections",tabComp:"Competitors",tabCli:"Clients",tabUpd:"Updates",
  tgaNote:'<b>TGA accreditation is essential.</b> No complete official list can be read automatically. "On TGA list" comes from an old press release (2019), "Secondary list 2026" from a tracking vendor\'s site, and anything else is the company\'s own claim. Check the <a href="https://www.tga.gov.sa/LicensedCompanies/LicensedCompany/7" target="_blank" rel="noopener">official TGA list</a> before any decision.',
- langnote:"The interface is in English, but the data itself (competitor and client descriptions) is still written in Arabic.",
+ langnote:"Entries added manually from the form or without a translation stay in Arabic.",
  fKind:"Type",fThreat:"Threat",fTga:"TGA",fOther:"Other",newOnly:"New only",all:"All",
  kDirect:"Direct",kPartial:"Partial",kSupplier:"Supplier",tHigh:"High",tMed:"Medium",tLow:"Low",tgaOk:"Listed or operator",tgaNo:"Unconfirmed",
  KIND:{direct:"Direct competitor",partial:"Partial competitor",supplier:"Platform supplier"},
@@ -331,7 +331,17 @@ var IMP_CLS={high:"p-bad",med:"p-warn",low:"p-ok"};
 var SIZE_ORDER={small:0,medium:1,large:2,unknown:3};
 var THREAT_ORDER={high:0,med:1,low:2};
 
-function compName(id){if(id==="none")return t("noneVendor");var c=COMP.filter(function(x){return x.id===id})[0];return c?c.name.split(" — ")[0].split(" (")[0]:id}
+function L(o,f){if(lang==="en"&&o.en&&o.en[f]!=null&&o.en[f]!=="")return o.en[f];return o[f]}
+function nameOf(o){
+  if(lang==="en"){
+    if(o.en&&o.en.name)return o.en.name;
+    var n=String(o.name).replace(/\s*—\s*[\u0600-\u06FF ]+/," ").replace(/\s*\([^)]*[\u0600-\u06FF][^)]*\)/,"").replace(/\s+/g," ").trim();
+    return n||o.name;
+  }
+  return o.name;
+}
+function linkLabel(l){return lang==="en"&&l[2]?l[2]:l[0]}
+function compName(id){if(id==="none")return t("noneVendor");var c=COMP.filter(function(x){return x.id===id})[0];return c?nameOf(c).split(" — ")[0].split(" (")[0]:id}
 function sizeOf(c){
   if(typeof c.fleet==="number"&&c.fleet>0)return {cat:c.fleet<50?"small":c.fleet<500?"medium":"large",est:false,n:c.fleet};
   if(c.est&&S.ar.SIZE[c.est])return {cat:c.est,est:true,n:null};
@@ -368,18 +378,18 @@ function renderComp(){
   if(!list.length){g.innerHTML='<div class="empty">'+esc(t("noComp"))+'</div>';return}
   g.innerHTML=list.map(function(c){
     var tg=S.ar.TGA[c.tga]?c.tga:"unknown";
-    var cl=CLIENTS.filter(function(x){return x.vendor===c.id}).map(function(x){return esc(x.name)});
-    return '<article class="card '+esc(c.threat)+'">'+(c.isNew?'<span class="badge-new" title="'+esc(c.newNote||"")+'">'+esc(t("badgeNew"))+'</span>':'')+
-      '<div class="head"><h3>'+esc(c.name)+'</h3><span class="pill p-info">'+esc(t("KIND")[c.kind]||"")+'</span><span class="pill '+(c.threat==="high"?"p-bad":c.threat==="med"?"p-warn":"p-ok")+'">'+esc(t("THREAT")[c.threat]||"")+'</span>'+(isEdited(c)?'<span class="pill p-new">'+esc(t("badgeEdited"))+'</span>':'')+'</div>'+
-      (c.isNew&&c.newNote?'<div class="sec"><span class="k">'+esc(t("whatNew"))+'</span><p>'+esc(c.newNote)+'</p></div>':'')+
-      '<div class="sec"><span class="k">'+esc(t("strong"))+'</span><ul>'+(c.strengths||[]).map(function(s){return '<li>'+esc(s)+'</li>'}).join("")+'</ul></div>'+
-      '<div class="why"><b>'+esc(t("why"))+'</b> '+esc(c.why)+'</div>'+
-      '<div class="sec"><span class="k">'+esc(t("secTga"))+'</span><div class="v"><span class="pill '+TGA_CLS[tg]+'">'+esc(t("TGA")[tg])+'</span> '+esc(c.tgaNote)+'</div></div>'+
-      '<div class="sec"><span class="k">'+esc(t("secGov"))+'</span><p>'+esc(c.gov)+'</p></div>'+
-      '<div class="sec"><span class="k">'+esc(t("secPrice"))+'</span><p>'+esc(c.price)+'</p></div>'+
-      '<div class="sec"><span class="k">'+esc(t("secScale"))+'</span><p>'+esc(c.scale)+'</p></div>'+
+    var cl=CLIENTS.filter(function(x){return x.vendor===c.id}).map(function(x){return esc(nameOf(x))});
+    return '<article class="card '+esc(c.threat)+'">'+(c.isNew?'<span class="badge-new" title="'+esc(L(c,"newNote")||"")+'">'+esc(t("badgeNew"))+'</span>':'')+
+      '<div class="head"><h3>'+esc(nameOf(c))+'</h3><span class="pill p-info">'+esc(t("KIND")[c.kind]||"")+'</span><span class="pill '+(c.threat==="high"?"p-bad":c.threat==="med"?"p-warn":"p-ok")+'">'+esc(t("THREAT")[c.threat]||"")+'</span>'+(isEdited(c)?'<span class="pill p-new">'+esc(t("badgeEdited"))+'</span>':'')+'</div>'+
+      (c.isNew&&c.newNote?'<div class="sec"><span class="k">'+esc(t("whatNew"))+'</span><p>'+esc(L(c,"newNote"))+'</p></div>':'')+
+      '<div class="sec"><span class="k">'+esc(t("strong"))+'</span><ul>'+(L(c,"strengths")||[]).map(function(s){return '<li>'+esc(s)+'</li>'}).join("")+'</ul></div>'+
+      '<div class="why"><b>'+esc(t("why"))+'</b> '+esc(L(c,"why"))+'</div>'+
+      '<div class="sec"><span class="k">'+esc(t("secTga"))+'</span><div class="v"><span class="pill '+TGA_CLS[tg]+'">'+esc(t("TGA")[tg])+'</span> '+esc(L(c,"tgaNote"))+'</div></div>'+
+      '<div class="sec"><span class="k">'+esc(t("secGov"))+'</span><p>'+esc(L(c,"gov"))+'</p></div>'+
+      '<div class="sec"><span class="k">'+esc(t("secPrice"))+'</span><p>'+esc(L(c,"price"))+'</p></div>'+
+      '<div class="sec"><span class="k">'+esc(t("secScale"))+'</span><p>'+esc(L(c,"scale"))+'</p></div>'+
       (cl.length?'<div class="sec"><span class="k">'+esc(t("secClients"))+'</span><p>'+cl.join(t("sep"))+'</p></div>':'')+
-      '<div class="links">'+(c.links||[]).map(function(l){return '<a href="'+esc(safeUrl(l[1]))+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>'}).join("")+'</div></article>';
+      '<div class="links">'+(c.links||[]).map(function(l){return '<a href="'+esc(safeUrl(l[1]))+'" target="_blank" rel="noopener">'+esc(linkLabel(l))+'</a>'}).join("")+'</div></article>';
   }).join("");
 }
 
@@ -424,7 +434,7 @@ function renderClients(){
     if(cs.size!=="all"&&s.cat!==cs.size)return false;
     if(cs.vendor!=="all"&&c.vendor!==cs.vendor)return false;
     if(cs.isNew&&!c.isNew)return false;
-    if(cs.q&&(c.name||"").toLowerCase().indexOf(cs.q.toLowerCase())<0)return false;
+    if(cs.q&&((c.name||"")+" "+(c.en&&c.en.name||"")).toLowerCase().indexOf(cs.q.toLowerCase())<0)return false;
     return true;
   }).sort(function(a,b){
     var sa=sizeOf(a),sb=sizeOf(b);
@@ -438,9 +448,9 @@ function renderClients(){
     var cat='<span class="pill '+(s.cat==="small"?"p-ok":s.cat==="medium"?"p-info":s.cat==="large"?"p-warn":"p-bad")+'">'+esc(t("SIZE")[s.cat])+'</span>';
     var v=c.vendor==="none"?'<span class="pill p-ok">'+esc(t("noneVendor"))+'</span>':'<span class="pill p-info">'+esc(compName(c.vendor))+'</span>';
     var del=c.mine?'<button type="button" class="btn ghost" data-del="'+esc(c.id)+'">'+esc(t("del"))+'</button>':'';
-    return '<tr><td><div class="nm">'+esc(c.name)+(c.isNew?'<span class="pill p-new">'+esc(t("badgeNew"))+'</span>':'')+(isEdited(c)?'<span class="pill p-new">'+esc(t("badgeEdited"))+'</span>':'')+(c.mine?'<span class="pill p-info">'+esc(t("badgeMine"))+'</span>':'')+'</div></td>'+
-      '<td>'+v+'</td><td>'+cat+'<div class="muted">'+sizeTxt+'</div></td><td>'+esc(c.sector||"")+'</td><td>'+esc(c.gov||"—")+'</td>'+
-      '<td>'+esc(c.note||"")+(c.link?' <a href="'+esc(safeUrl(c.link[0]))+'" target="_blank" rel="noopener">'+esc(c.link[1])+'</a>':'')+' '+del+'</td></tr>';
+    return '<tr><td><div class="nm">'+esc(nameOf(c))+(c.isNew?'<span class="pill p-new">'+esc(t("badgeNew"))+'</span>':'')+(isEdited(c)?'<span class="pill p-new">'+esc(t("badgeEdited"))+'</span>':'')+(c.mine?'<span class="pill p-info">'+esc(t("badgeMine"))+'</span>':'')+'</div></td>'+
+      '<td>'+v+'</td><td>'+cat+'<div class="muted">'+sizeTxt+'</div></td><td>'+esc(L(c,"sector")||"")+'</td><td>'+esc(L(c,"gov")||"—")+'</td>'+
+      '<td>'+esc(L(c,"note")||"")+(c.link?' <a href="'+esc(safeUrl(c.link[0]))+'" target="_blank" rel="noopener">'+esc(lang==="en"&&c.link[2]?c.link[2]:c.link[1])+'</a>':'')+' '+del+'</td></tr>';
   }).join("");
   renderStats();renderExport();
 }
@@ -476,16 +486,16 @@ function renderStats(){
 function renderUpdates(){
   $("news").innerHTML=(DATA.news||[]).slice().sort(function(a,b){return a.date<b.date?1:-1}).map(function(n){
     var i=IMP_CLS[n.impact]?n.impact:"low";
-    return '<div class="card"><div class="head"><h3>'+esc(n.title)+'</h3><span class="pill '+IMP_CLS[i]+'">'+esc(t("IMP")[i])+'</span></div><p class="muted">'+esc(n.date)+'</p><p>'+esc(n.summary)+'</p>'+(n.url?'<div class="links"><a href="'+esc(safeUrl(n.url))+'" target="_blank" rel="noopener">'+esc(t("srcLink"))+'</a></div>':'')+'</div>';
+    return '<div class="card"><div class="head"><h3>'+esc(L(n,"title"))+'</h3><span class="pill '+IMP_CLS[i]+'">'+esc(t("IMP")[i])+'</span></div><p class="muted">'+esc(n.date)+'</p><p>'+esc(L(n,"summary"))+'</p>'+(n.url?'<div class="links"><a href="'+esc(safeUrl(n.url))+'" target="_blank" rel="noopener">'+esc(t("srcLink"))+'</a></div>':'')+'</div>';
   }).join("")||'<div class="empty">'+esc(t("noNews"))+'</div>';
   $("changelog").innerHTML=(DATA.changelog||[]).slice().reverse().map(function(e){
     var ch=(e.changes||[]).map(function(c){
-      return '<li>'+esc(c.op==="add"?t("opAdd"):t("opUpd"))+' · '+esc(c.collection)+' · <b>'+esc(c.id)+'</b>'+(c.fields&&c.fields.length?' ('+esc(c.fields.join(t("sep")))+')':'')+(c.reason?' — '+esc(c.reason):'')+'</li>';
+      return '<li>'+esc(c.op==="add"?t("opAdd"):t("opUpd"))+' · '+esc(c.collection)+' · <b>'+esc(c.id)+'</b>'+(c.fields&&c.fields.length?' ('+esc(c.fields.join(t("sep")))+')':'')+((lang==="en"&&c.reason_en||c.reason)?' — '+esc(lang==="en"&&c.reason_en||c.reason):'')+'</li>';
     }).join("");
     var snap=e.snapshot?'<a href="'+esc(safeUrl(e.snapshot))+'">'+esc(t("snapLink"))+'</a>':'';
-    return '<div class="card"><div class="head"><h3>'+esc(e.date)+'</h3><span class="pill p-info">'+esc(e.by||"")+'</span></div><p>'+esc(e.summary||"")+'</p><ul>'+ch+'</ul>'+(snap?'<div class="links">'+snap+'</div>':'')+'</div>';
+    return '<div class="card"><div class="head"><h3>'+esc(e.date)+'</h3><span class="pill p-info">'+esc(e.by||"")+'</span></div><p>'+esc((lang==="en"&&e.summary_en)||e.summary||"")+'</p><ul>'+ch+'</ul>'+(snap?'<div class="links">'+snap+'</div>':'')+'</div>';
   }).join("");
-  $("src").innerHTML=(DATA.sources||[]).map(function(s){return '<li><a href="'+esc(safeUrl(s[1]))+'" target="_blank" rel="noopener">'+esc(s[0])+'</a></li>'}).join("");
+  $("src").innerHTML=(DATA.sources||[]).map(function(s){return '<li><a href="'+esc(safeUrl(s[1]))+'" target="_blank" rel="noopener">'+esc(lang==="en"&&s[2]?s[2]:s[0])+'</a></li>'}).join("");
 }
 
 /* ---------- التبويبات ---------- */
@@ -509,7 +519,7 @@ function renderAll(){
   if(!DATA)return;
   $("updated").textContent=t("updated")+" "+(DATA.meta&&DATA.meta.updated||"");
   fillVendors();
-  $("unverified").innerHTML=(DATA.unverified||[]).map(function(u){return '<div class="card"><h3>'+esc(u.n)+'</h3><p class="muted">'+esc(u.d)+'</p></div>'}).join("");
+  $("unverified").innerHTML=(DATA.unverified||[]).map(function(u){return '<div class="card"><h3>'+esc(L(u,"n"))+'</h3><p class="muted">'+esc(L(u,"d"))+'</p></div>'}).join("");
   buildChips();sizeChips();renderComp();renderClients();renderUpdates();
   $("a-where").textContent=store.mode==="db"?t("whereDb"):t("whereLocal");
 }

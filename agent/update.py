@@ -30,6 +30,7 @@ ENUM = {
     "est": {"small", "medium", "large"},
     "impact": {"high", "med", "low"},
 }
+EN_FIELDS = {"name", "strengths", "why", "tgaNote", "gov", "price", "scale", "newNote", "sector", "note", "title", "summary", "n", "d"}
 KEY = {"competitors": "id", "clients": "id", "news": "id", "unverified": "n"}
 # الحقول المسموحة: (النوع، مطلوب عند الإضافة)
 SCHEMA = {
@@ -37,18 +38,18 @@ SCHEMA = {
         "id": ("slug", True), "name": ("str", True), "kind": ("kind", True), "threat": ("threat", True),
         "tga": ("tga", True), "tgaNote": ("str", True), "gov": ("str", True), "price": ("str", True),
         "scale": ("str", True), "strengths": ("strs", True), "why": ("str", True), "links": ("links", True),
-        "isNew": ("bool", False), "newNote": ("str", False),
+        "isNew": ("bool", False), "newNote": ("str", False), "en": ("enobj", False),
     },
     "clients": {
         "id": ("slug", True), "name": ("str", True), "vendor": ("str", True), "fleet": ("int", False),
         "est": ("est", False), "sector": ("str", True), "gov": ("str", False), "note": ("str", True),
-        "link": ("link", False), "isNew": ("bool", False), "newNote": ("str", False),
+        "link": ("link", False), "isNew": ("bool", False), "newNote": ("str", False), "en": ("enobj", False),
     },
     "news": {
         "id": ("slug", True), "date": ("date", True), "title": ("str", True), "summary": ("str", True),
-        "impact": ("impact", True), "url": ("url", False),
+        "impact": ("impact", True), "url": ("url", False), "en": ("enobj", False),
     },
-    "unverified": {"n": ("str", True), "d": ("str", True)},
+    "unverified": {"n": ("str", True), "d": ("str", True), "en": ("enobj", False)},
 }
 MAX_OPS = 40
 MAX_STR = 1200
@@ -86,10 +87,10 @@ def check_value(kind, v, where):
         if not isinstance(v, list) or not v or len(v) > 12 or not all(isinstance(s, str) and 0 < len(s) <= MAX_STR for s in v):
             raise PatchError(f"{where}: قائمة نصوص غير صالحة")
     elif kind == "links":
-        if not isinstance(v, list) or len(v) > 8 or not all(isinstance(l, list) and len(l) == 2 and isinstance(l[0], str) and is_url(l[1]) for l in v):
+        if not isinstance(v, list) or len(v) > 8 or not all(isinstance(l, list) and len(l) in (2, 3) and all(isinstance(z, str) for z in l) and is_url(l[1]) for l in v):
             raise PatchError(f"{where}: روابط غير صالحة (كل رابط [عنوان, https://...])")
     elif kind == "link":
-        if not (isinstance(v, list) and len(v) == 2 and isinstance(v[0], str) and is_url(v[1])):
+        if not (isinstance(v, list) and len(v) in (2, 3) and all(isinstance(z, str) for z in v) and is_url(v[1])):
             raise PatchError(f"{where}: رابط غير صالح")
     elif kind == "url":
         if not is_url(v):
@@ -103,6 +104,13 @@ def check_value(kind, v, where):
     elif kind == "date":
         if not isinstance(v, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", v):
             raise PatchError(f"{where}: تاريخ يجب أن يكون YYYY-MM-DD")
+    elif kind == "enobj":
+        if not isinstance(v, dict) or not v or len(v) > 12:
+            raise PatchError(f"{where}: en يجب كائنًا بحقول الترجمة")
+        for f, x in v.items():
+            if f not in EN_FIELDS:
+                raise PatchError(f"{where}: حقل ترجمة غير مسموح {f!r}")
+            check_value("strs" if f == "strengths" else "str", x, f"{where}.{f}")
     elif kind in ENUM:
         if v not in ENUM[kind]:
             raise PatchError(f"{where}: قيمة غير مسموحة {v!r}")
@@ -161,7 +169,7 @@ def validate_patch(patch, data):
                 raise PatchError(f"{w}: vendor {item['vendor']!r} ليس منافسًا موجودًا ولا none")
             if col == "competitors" and item["tga"] in ("listed", "operator") and not host_ok(op["source_url"], "tga.gov.sa", "elm.sa"):
                 raise PatchError(f"{w}: حالة الاعتماد listed/operator تتطلب مصدرًا رسميًا من الهيئة أو علم")
-            clean.append({"op": "add", "collection": col, "id": ident, "item": item, "reason": op["reason"].strip(), "source_url": op["source_url"]})
+            clean.append({"op": "add", "collection": col, "id": ident, "item": item, "reason": op["reason"].strip(), "reason_en": str(op.get("reason_en", ""))[:MAX_STR].strip(), "source_url": op["source_url"]})
         else:
             ident, fields = op.get("id"), op.get("fields")
             if col == "unverified":
@@ -174,16 +182,24 @@ def validate_patch(patch, data):
                 if f == key or f not in SCHEMA[col]:
                     raise PatchError(f"{w}: حقل غير مسموح للتعديل {f!r}")
                 check_value(SCHEMA[col][f][0], v, f"{w}.{f}")
-            changed = {f: v for f, v in fields.items() if existing[ident].get(f) != v}
+            changed = {}
+            for f, v in fields.items():
+                if f == "en":
+                    cur = existing[ident].get("en", {})
+                    diff = {k: x for k, x in v.items() if cur.get(k) != x}
+                    if diff:
+                        changed["en"] = diff
+                elif existing[ident].get(f) != v:
+                    changed[f] = v
             if not changed:
                 continue  # لا تغيير فعلي
             if col == "clients" and "vendor" in changed and changed["vendor"] != "none" and changed["vendor"] not in comp_ids:
                 raise PatchError(f"{w}: vendor {changed['vendor']!r} ليس منافسًا موجودًا ولا none")
             if col == "competitors" and changed.get("tga") in ("listed", "operator") and not host_ok(op["source_url"], "tga.gov.sa", "elm.sa"):
                 raise PatchError(f"{w}: حالة الاعتماد listed/operator تتطلب مصدرًا رسميًا من الهيئة أو علم")
-            clean.append({"op": "update", "collection": col, "id": ident, "fields": changed, "reason": op["reason"].strip(), "source_url": op["source_url"]})
+            clean.append({"op": "update", "collection": col, "id": ident, "fields": changed, "reason": op["reason"].strip(), "reason_en": str(op.get("reason_en", ""))[:MAX_STR].strip(), "source_url": op["source_url"]})
     src = patch.get("sources", [])
-    if not isinstance(src, list) or len(src) > 30 or not all(isinstance(s, list) and len(s) == 2 and isinstance(s[0], str) and is_url(s[1]) for s in src):
+    if not isinstance(src, list) or len(src) > 30 or not all(isinstance(s, list) and len(s) in (2, 3) and all(isinstance(z, str) for z in s) and is_url(s[1]) for s in src):
         raise PatchError("sources يجب قائمة [عنوان, رابط]")
     return clean, src
 
@@ -200,14 +216,18 @@ def apply_patch(data, clean, sources, summary, by, today):
             if col in ("competitors", "clients"):
                 item["updatedAt"] = today
             new.setdefault(col, []).append(item)
-            changes.append({"op": "add", "collection": col, "id": ident, "reason": op["reason"], "source": op["source_url"]})
+            changes.append({"op": "add", "collection": col, "id": ident, "reason": op["reason"], "reason_en": op.get("reason_en", ""), "source": op["source_url"]})
         else:
             target = next(x for x in new[col] if x[key] == ident)
             old = {f: target.get(f) for f in op["fields"]}
-            target.update(op["fields"])
+            for f, v in op["fields"].items():
+                if f == "en":
+                    target["en"] = {**target.get("en", {}), **v}
+                else:
+                    target[f] = v
             if col in ("competitors", "clients"):
                 target["updatedAt"] = today
-            changes.append({"op": "update", "collection": col, "id": ident, "fields": list(op["fields"]), "old": old, "reason": op["reason"], "source": op["source_url"]})
+            changes.append({"op": "update", "collection": col, "id": ident, "fields": list(op["fields"]), "old": old, "reason": op["reason"], "reason_en": op.get("reason_en", ""), "source": op["source_url"]})
     known = {s[1] for s in new.get("sources", [])}
     for s in sources:
         if s[1] not in known:
@@ -229,11 +249,19 @@ def run_patch(patch, dry_run=False, by="agent", stamp=None):
     summary = (patch.get("summary") or "تحديث").strip()[:600]
     new, changes = apply_patch(data, clean, sources, summary, by, today)
     snap_rel = f"history/{stamp}.json"
-    entry = {"id": stamp, "date": today, "by": by, "mode": "agent" if by == "agent" else "patch", "snapshot": snap_rel, "summary": summary, "changes": changes}
+    entry = {"id": stamp, "date": today, "by": by, "mode": "agent" if by == "agent" else "patch", "snapshot": snap_rel, "summary": summary, "summary_en": str(patch.get("summary_en", ""))[:600].strip(), "changes": changes}
     new.setdefault("changelog", []).append(entry)
     new["meta"]["updated"] = today
     new["meta"]["version"] = int(new["meta"].get("version", 1)) + 1
+    missing = []
+    for op in clean:
+        if op["collection"] == "unverified" and "en" not in op.get("item", {}):
+            missing.append(f"{op['collection']}/{op['id']}")
+        elif op["op"] == "add" and "en" not in op["item"] and op["collection"] != "unverified":
+            missing.append(f"{op['collection']}/{op['id']}")
     lines = [f"# {summary}", ""] + [f"- {c['op']} · {c['collection']} · {c['id']} — {c['reason']} ({c['source']})" for c in changes]
+    if missing:
+        lines += ["", "ترجمة إنجليزية ناقصة (ستظهر بالعربي): " + "، ".join(missing)]
     if dry_run:
         print("\n".join(lines))
         return new
@@ -254,6 +282,7 @@ SUBMIT_TOOL = {
         "type": "object",
         "properties": {
             "summary": {"type": "string", "description": "ملخص عربي من جملة أو جملتين لما تغيّر ولماذا"},
+            "summary_en": {"type": "string", "description": "English version of the summary"},
             "ops": {"type": "array", "items": {"type": "object", "properties": {
                 "op": {"type": "string", "enum": ["add", "update"]},
                 "collection": {"type": "string", "enum": list(SCHEMA)},
@@ -261,9 +290,10 @@ SUBMIT_TOOL = {
                 "item": {"type": "object", "description": "لـ add: العنصر الكامل حسب مخطط المجموعة"},
                 "fields": {"type": "object", "description": "لـ update: الحقول المتغيرة فقط"},
                 "reason": {"type": "string"},
+                "reason_en": {"type": "string", "description": "English version of the reason"},
                 "source_url": {"type": "string", "description": "رابط الصفحة التي قرأتها وتثبت المعلومة"},
             }, "required": ["op", "collection", "reason", "source_url"]}},
-            "sources": {"type": "array", "items": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2}, "description": "مصادر جديدة [عنوان, رابط]"},
+            "sources": {"type": "array", "items": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 3}, "description": "مصادر جديدة [عنوان, رابط, English title]"},
         },
         "required": ["summary", "ops"],
     },
@@ -280,7 +310,7 @@ Your job: search the web, find what is NEW or WRONG compared with the current da
 5. Mark brand-new companies/clients (appeared since the last update date) with isNew=true and a short newNote in Arabic.
 6. Marketing claims (including competitors' blog posts about each other) are claims: label them as such in Arabic text.
 7. Prefer few, high-quality changes over many weak ones. If nothing is verifiably new, submit ops=[] with a summary saying so.
-8. All human-readable strings are Arabic. ids are lowercase english slugs. Keep the same tone as existing entries.
+8. The site is bilingual. Write every human-readable string in Arabic (same tone as existing entries) AND provide an English translation in an "en" object on each item (competitors: name only if the Arabic name is not already bilingual, strengths, why, tgaNote, gov, price, scale, newNote; clients: name, sector, note, newNote; news: title, summary; unverified: n, d). When you update a text field, update the same key inside "en" too. Also give summary_en on the patch and reason_en on each op. Link labels may carry a third element: [arabic label, url, english label]. ids are lowercase english slugs.
 9. Focus areas: new competitors and new entrants, TGA/Wasl rule changes and enforcement news, named clients with fleet sizes (rental, school transport, logistics, government), published prices/offers, partnerships and acquisitions.
 Stop searching once you have enough, then call submit_patch exactly once."""
 

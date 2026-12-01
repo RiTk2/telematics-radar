@@ -57,6 +57,19 @@ class T(unittest.TestCase):
         c2 = json.loads(json.dumps(c)); c2["item"]["vendor"] = "newco"
         U.validate_patch({"summary": "s", "ops": [good_add(), c2]}, DATA)
 
+    def test_english_merge(self):
+        op = {"op": "update", "collection": "competitors", "id": "zard", "fields": {"why": "جديد", "en": {"why": "New text"}},
+              "reason": "r", "reason_en": "r en", "source_url": SRC}
+        clean, _ = U.validate_patch({"summary": "s", "ops": [op]}, DATA)
+        new, ch = U.apply_patch(DATA, clean, [], "s", "t", "2027-01-01")
+        z = next(c for c in new["competitors"] if c["id"] == "zard")
+        self.assertEqual(z["en"]["why"], "New text")
+        self.assertIn("strengths", z["en"])                      # بقية الترجمة محفوظة
+        self.assertEqual(ch[0]["reason_en"], "r en")
+        bad = json.loads(json.dumps(op)); bad["fields"]["en"] = {"evil": "x"}; self.rejects(bad)
+        a = good_add(); a["item"]["links"] = [["ع", SRC, "en label"]]; U.validate_patch({"summary": "s", "ops": [a]}, DATA)
+        a = good_add(); a["item"]["links"] = [["ع", "javascript:x", "en"]]; self.rejects(a)
+
     def test_host_spoof(self):
         a = good_add(); a["item"]["tga"] = "listed"; a["source_url"] = "https://evil.com/?x=tga.gov.sa"; self.rejects(a)
         a["source_url"] = "https://nottga.gov.sa.evil.com/"; self.rejects(a)
